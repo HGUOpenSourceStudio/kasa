@@ -17,6 +17,14 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
+## Open API 호출 테스트
+
+국토교통부 전월세 실거래가 API(공공데이터포털)를 호출합니다. `.env.local`에 `DATA_GO_KR_SERVICE_KEY=발급받은_Decoding_키`를 넣고 실행하세요. 이 파일은 커밋하지 않습니다.
+
+```bash
+node --env-file=.env.local scripts/test-rent-api.mjs 47113 202610
+```
+
 ## 주요 변경 사항
 
 - 프랑스 숙소 앱을 한국어 자취방 앱으로 변경
