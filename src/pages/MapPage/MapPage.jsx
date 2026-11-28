@@ -12,8 +12,11 @@ import Footer from '../../components/Footer/Footer';
 import RegionFilter from '../../components/RegionFilter/RegionFilter';
 import { formatPrice, useRoomFilter } from '../../utils/rooms';
 
+// 방이 하나도 없을 때 보여줄 포항 중심
+const DEFAULT_VIEW = { center: [36.085, 129.39], zoom: 13 };
+
 // CRA 번들에서는 기본 마커 이미지 경로가 깨지므로 직접 지정한다.
-const icon = L.icon({
+const markerPin = L.icon({
     iconUrl: markerIcon,
     iconRetinaUrl: markerIcon2x,
     shadowUrl: markerShadow,
@@ -24,7 +27,9 @@ const icon = L.icon({
 
 function MapPage() {
     const { filters, setFilters, filteredRooms, query } = useRoomFilter();
-    const bounds = filteredRooms.map((room) => [room.lat, room.lng]);
+    const positions = filteredRooms.map((room) => [room.lat, room.lng]);
+    // 방이 있으면 모두 보이게 맞추고, 없으면 기본 위치를 보여준다.
+    const mapView = positions.length > 0 ? { bounds: positions } : DEFAULT_VIEW;
 
     return (
         <div className="App-page">
@@ -37,15 +42,14 @@ function MapPage() {
                     <Link to={{ pathname: '/', search: query }}>목록으로</Link>
                 </div>
                 <p className="map-count">{filteredRooms.length}개의 방 · 위치는 예시 좌표입니다</p>
-                {/* key: 필터가 바뀌면 선택한 방들이 모두 보이도록 지도를 다시 맞춘다. 결과가 없으면 포항 중심을 보여준다. */}
-                <MapContainer key={query} className="room-map" boundsOptions={{ padding: [40, 40] }}
-                    {...(bounds.length ? { bounds } : { center: [36.085, 129.39], zoom: 13 })}>
+                {/* key: 필터가 바뀌면 지도를 새로 만들어 화면 범위를 다시 맞춘다. */}
+                <MapContainer key={query} className="room-map" boundsOptions={{ padding: [40, 40] }} {...mapView}>
                     <TileLayer
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
                     {filteredRooms.map((room) => (
-                        <Marker key={room.id} position={[room.lat, room.lng]} icon={icon} title={room.title}>
+                        <Marker key={room.id} position={[room.lat, room.lng]} icon={markerPin} title={room.title}>
                             <Popup>
                                 <strong>{room.title}</strong>
                                 <br />

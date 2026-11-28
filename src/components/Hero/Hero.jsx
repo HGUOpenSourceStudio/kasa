@@ -6,12 +6,16 @@ import { uiImage } from '../../utils/images';
 function Hero({ children }) {
     const video = useRef(null);
     const [paused, setPaused] = useState(false);
-    const [failed, setFailed] = useState(false);
-    const showVideo = !prefersReducedMotion() && !failed;
+    const [videoFailed, setVideoFailed] = useState(false);
+    const showVideo = !prefersReducedMotion() && !videoFailed;
 
     const togglePlay = () => {
-        if (paused) video.current?.play()?.catch?.(() => {});
-        else video.current?.pause();
+        if (paused) {
+            // 브라우저가 재생을 막아도 오류가 나지 않게 한다.
+            video.current?.play()?.catch?.(() => {});
+        } else {
+            video.current?.pause();
+        }
         setPaused(!paused);
     };
 
@@ -19,7 +23,7 @@ function Hero({ children }) {
         <section className="hero" style={uiImage('hero', '#6b5a4a', '#1f1e1c')}>
             {showVideo && (
                 <video ref={video} className="hero-video" autoPlay loop muted playsInline aria-hidden="true"
-                    poster="/images/ui/hero.jpg" src="/videos/hero.mp4" onError={() => setFailed(true)} />
+                    poster="/images/ui/hero.jpg" src="/videos/hero.mp4" onError={() => setVideoFailed(true)} />
             )}
             <div className="hero-shade"></div>
             <div className="hero-content wrap">
