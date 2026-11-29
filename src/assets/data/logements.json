@@ -2,11 +2,11 @@
   {
     "id": "c67ab8a7",
     "title": "한동대 앞 풀옵션 원룸",
-    "cover": "/images/room-1.svg",
+    "cover": "/images/Villa1.png",
     "pictures": [
-      "/images/room-1.svg",
-      "/images/room-2.svg",
-      "/images/room-3.svg"
+      "/images/Room1.png",
+      "/images/Room2.png",
+      "/images/Room3.png"
     ],
     "description": "한동대 앞에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -49,11 +49,11 @@
   {
     "id": "b9123946",
     "title": "양덕동 신축 투룸",
-    "cover": "/images/room-2.svg",
+    "cover": "/images/Villa2.png",
     "pictures": [
-      "/images/room-2.svg",
-      "/images/room-3.svg",
-      "/images/room-4.svg"
+      "/images/Room2.png",
+      "/images/Room3.png",
+      "/images/Room1.png"
     ],
     "description": "양덕동에 있는 투룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -98,11 +98,11 @@
   {
     "id": "3a7f1c20",
     "title": "장성동 버스정류장 앞 원룸",
-    "cover": "/images/room-3.svg",
+    "cover": "/images/Villa2.png",
     "pictures": [
-      "/images/room-3.svg",
-      "/images/room-4.svg",
-      "/images/room-1.svg"
+      "/images/Room3.png",
+      "/images/Room1.png",
+      "/images/Room2.png"
     ],
     "description": "장성동에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -139,11 +139,11 @@
   {
     "id": "8d2e5b91",
     "title": "한동대 앞 복층 원룸",
-    "cover": "/images/room-4.svg",
+    "cover": "/images/Villa4.png",
     "pictures": [
-      "/images/room-4.svg",
-      "/images/room-1.svg",
-      "/images/room-2.svg"
+      "/images/Room3.png",
+      "/images/Room1.png",
+      "/images/Room2.png"
     ],
     "description": "한동대 앞에 있는 복층 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -184,11 +184,11 @@
   {
     "id": "f4c09a13",
     "title": "한동대 앞 정문 가까운 원룸",
-    "cover": "/images/room-1.svg",
+    "cover": "/images/Villa3.png",
     "pictures": [
-      "/images/room-1.svg",
-      "/images/room-2.svg",
-      "/images/room-3.svg"
+      "/images/Room1.png",
+      "/images/livingRoom.png",
+      "/images/TToilet.png"
     ],
     "description": "한동대 앞에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -223,11 +223,11 @@
   {
     "id": "1e6b7d44",
     "title": "양덕동 리모델링 원룸",
-    "cover": "/images/room-2.svg",
+    "cover": "/images/Villa2.png",
     "pictures": [
-      "/images/room-2.svg",
-      "/images/room-3.svg",
-      "/images/room-4.svg"
+      "/images/Room2.png",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
     ],
     "description": "양덕동에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -266,11 +266,11 @@
   {
     "id": "a05f2c68",
     "title": "장성동 넓은 분리형 원룸",
-    "cover": "/images/room-3.svg",
+    "cover": "/images/Villa1.png",
     "pictures": [
-      "/images/room-3.svg",
-      "/images/room-4.svg",
-      "/images/room-1.svg"
+      "/images/Room2.png",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
     ],
     "description": "장성동에 있는 분리형 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -311,11 +311,11 @@
   {
     "id": "72c4e8fa",
     "title": "장성동 조용한 투룸",
-    "cover": "/images/room-4.svg",
+    "cover": "/images/Villa4.png",
     "pictures": [
-      "/images/room-4.svg",
-      "/images/room-1.svg",
-      "/images/room-2.svg"
+      "/images/Room2.png",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
     ],
     "description": "장성동에 있는 투룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -358,11 +358,11 @@
   {
     "id": "9b31d6c5",
     "title": "양덕동 가성비 원룸",
-    "cover": "/images/room-1.svg",
+    "cover": "/images/Villa3.png",
     "pictures": [
-      "/images/room-1.svg",
-      "/images/room-2.svg",
-      "/images/room-3.svg"
+      "/images/Room2.png",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
     ],
     "description": "양덕동에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -397,11 +397,11 @@
   {
     "id": "5fa8023e",
     "title": "한동대 앞 남향 원룸",
-    "cover": "/images/room-2.svg",
+    "cover": "/images/Villa2.png",
     "pictures": [
-      "/images/room-2.svg",
-      "/images/room-3.svg",
-      "/images/room-4.svg"
+      "/images/Room2.png",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
     ],
     "description": "한동대 앞에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -440,11 +440,11 @@
   {
     "id": "d17c94b2",
     "title": "양덕동 테라스 원룸",
-    "cover": "/images/room-3.svg",
+    "cover": "/images/Villa1.png",
     "pictures": [
-      "/images/room-3.svg",
-      "/images/room-4.svg",
-      "/images/room-1.svg"
+      "/images/Room2.png",
+      "/images/Balcony.png",
+      "/images/Room1.png"
     ],
     "description": "양덕동에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
@@ -485,11 +485,11 @@
   {
     "id": "6e2a0f7d",
     "title": "장성동 주차 가능 투룸",
-    "cover": "/images/room-4.svg",
+    "cover": "/images/Villa4.png",
     "pictures": [
-      "/images/room-4.svg",
-      "/images/room-1.svg",
-      "/images/room-2.svg"
+      "/images/Room2.png",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
     ],
     "description": "장성동에 있는 투룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
     "host": {
