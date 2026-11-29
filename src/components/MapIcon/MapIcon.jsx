@@ -8,7 +8,7 @@ function MapIcon() {
     return (
         <Link className="map-icon" to={`/map${search}`}>
             <i className="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-            임규민
+            지도
         </Link>
     );
 }
