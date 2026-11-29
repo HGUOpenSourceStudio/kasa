@@ -1,40 +1,52 @@
 import { useEffect, useState } from 'react';
 import rooms from '../assets/data/logements.json';
 
-const KEY = 'homez:favorites';
-const EVENT = 'homez:favorites-changed';
+const STORAGE_KEY = 'homez:favorites';
+const CHANGE_EVENT = 'homez:favorites-changed';
+
+const roomExists = (id) => rooms.some((room) => room.id === id);
 
 // 저장이 막혀 있거나 값이 깨져 있어도 빈 목록으로 동작한다.
 export function readFavorites() {
     try {
-        const value = JSON.parse(window.localStorage.getItem(KEY));
-        return Array.isArray(value) ? value.filter((id) => rooms.some((r) => r.id === id)) : [];
+        const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved.filter(roomExists) : [];
     } catch {
         return [];
     }
 }
 
+// localStorage에 저장할 수 없을 때만 메모리에 보관한다.
 let memory = null;
 
+const currentFavorites = () => memory ?? readFavorites();
+
+function saveFavorites(ids) {
+    try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+        memory = null;
+    } catch {
+        memory = ids;
+    }
+    // 같은 목록을 쓰는 다른 컴포넌트에 변경을 알린다.
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
 export function useFavorites() {
-    const [ids, setIds] = useState(() => memory ?? readFavorites());
+    const [ids, setIds] = useState(currentFavorites);
 
     useEffect(() => {
-        const sync = () => setIds(memory ?? readFavorites());
-        window.addEventListener(EVENT, sync);
-        return () => window.removeEventListener(EVENT, sync);
+        const sync = () => setIds(currentFavorites());
+        window.addEventListener(CHANGE_EVENT, sync);
+        return () => window.removeEventListener(CHANGE_EVENT, sync);
     }, []);
 
     const toggle = (id) => {
-        const current = memory ?? readFavorites();
-        const next = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
-        try {
-            window.localStorage.setItem(KEY, JSON.stringify(next));
-            memory = null;
-        } catch {
-            memory = next;
-        }
-        window.dispatchEvent(new Event(EVENT));
+        const current = currentFavorites();
+        const next = current.includes(id)
+            ? current.filter((savedId) => savedId !== id)
+            : [...current, id];
+        saveFavorites(next);
     };
 
     return { ids, toggle };

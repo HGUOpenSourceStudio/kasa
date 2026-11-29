@@ -14,11 +14,15 @@ function Footer() {
                 </div>
                 <div>
                     <h2>둘러보기</h2>
-                    <Link to="/">전체 방</Link><Link to="/map">지도</Link><Link to="/favorites">찜한 방</Link>
+                    <Link to="/">전체 방</Link>
+                    <Link to="/map">지도</Link>
+                    <Link to="/favorites">찜한 방</Link>
                 </div>
                 <div>
                     <h2>지역</h2>
-                    {ZONES.map((z) => <Link key={z} to={`/?zone=${encodeURIComponent(z)}`}>{z}</Link>)}
+                    {ZONES.map((zone) => (
+                        <Link key={zone} to={`/?zone=${encodeURIComponent(zone)}`}>{zone}</Link>
+                    ))}
                 </div>
                 <div>
                     <h2>팀 구해줘 홈즈</h2>

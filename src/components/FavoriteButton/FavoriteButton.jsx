@@ -3,11 +3,18 @@ import { useFavorites } from '../../utils/favorites';
 
 function FavoriteButton({ id, title, className = '' }) {
     const { ids, toggle } = useFavorites();
-    const on = ids.includes(id);
+    const isFavorite = ids.includes(id);
+    const iconStyle = isFavorite ? 'fa-solid' : 'fa-regular';
+
     return (
-        <button type="button" className={`favorite ${on ? 'on' : ''} ${className}`} aria-pressed={on}
-            aria-label={`${title} 찜`} onClick={() => toggle(id)}>
-            <i className={`${on ? 'fa-solid' : 'fa-regular'} fa-heart`} aria-hidden="true"></i>
+        <button
+            type="button"
+            className={`favorite ${isFavorite ? 'on' : ''} ${className}`}
+            aria-pressed={isFavorite}
+            aria-label={`${title} 찜`}
+            onClick={() => toggle(id)}
+        >
+            <i className={`${iconStyle} fa-heart`} aria-hidden="true"></i>
         </button>
     );
 }

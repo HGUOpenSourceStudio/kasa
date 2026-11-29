@@ -19,14 +19,35 @@ import Support from '../../components/Support/Support';
 import { rooms, useRoomFilter } from '../../utils/rooms';
 import { prefersReducedMotion } from '../../utils/motion';
 
-const recommended = rooms.filter((r) => Number(r.rating) >= 4);
-const newest = [...rooms].sort((a, b) => b.builtYear - a.builtYear).slice(0, 6);
+// 추천: 평점 4점 이상, 신축: 준공 연도가 최근인 6곳
+const recommendedRooms = rooms.filter((room) => Number(room.rating) >= 4);
+const newestRooms = [...rooms].sort((a, b) => b.builtYear - a.builtYear).slice(0, 6);
+
+function SearchResults({ rooms: foundRooms, includeFee, onReset }) {
+    if (foundRooms.length === 0) {
+        return (
+            <div className="empty">
+                <p>조건에 맞는 방이 없습니다.</p>
+                <button type="button" className="pill" onClick={onReset}>조건 초기화</button>
+            </div>
+        );
+    }
+    return <Locations rooms={foundRooms} includeFee={includeFee} />;
+}
 
 function Home() {
     const { filters, setFilters, resetFilters, filteredRooms } = useRoomFilter();
-    const results = useRef(null);
-    const goToResults = () => results.current?.scrollIntoView?.({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    const chooseZone = (zone) => { setFilters({ zones: [zone] }); goToResults(); };
+    const resultsSection = useRef(null);
+
+    const scrollToResults = () => {
+        const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+        resultsSection.current?.scrollIntoView?.({ behavior });
+    };
+
+    const chooseZone = (zone) => {
+        setFilters({ zones: [zone] });
+        scrollToResults();
+    };
 
     return (
         <div className="home">
@@ -34,10 +55,16 @@ function Home() {
             <Navbar overlay />
             <main>
                 <Hero>
-                    <SearchBar filters={filters} onChange={setFilters} onReset={resetFilters} onSearch={goToResults} count={filteredRooms.length} />
+                    <SearchBar
+                        filters={filters}
+                        onChange={setFilters}
+                        onReset={resetFilters}
+                        onSearch={scrollToResults}
+                        count={filteredRooms.length}
+                    />
                 </Hero>
 
-                <section className="section results" ref={results} aria-label="검색 결과">
+                <section className="section results" ref={resultsSection} aria-label="검색 결과">
                     <div className="wrap">
                         <div className="section-head">
                             <div>
@@ -47,14 +74,7 @@ function Home() {
                             </div>
                             <MapIcon />
                         </div>
-                        {filteredRooms.length > 0
-                            ? <Locations rooms={filteredRooms} includeFee={filters.includeFee} />
-                            : (
-                                <div className="empty">
-                                    <p>조건에 맞는 방이 없습니다.</p>
-                                    <button type="button" className="pill" onClick={resetFilters}>조건 초기화</button>
-                                </div>
-                            )}
+                        <SearchResults rooms={filteredRooms} includeFee={filters.includeFee} onReset={resetFilters} />
                     </div>
                 </section>
 
@@ -63,9 +83,14 @@ function Home() {
 
                 <section className="section">
                     <div className="wrap">
-                        <Reveal><p className="eyebrow">추천</p><h2 className="title">눈여겨볼<strong>추천 자취방</strong></h2></Reveal>
+                        <Reveal>
+                            <p className="eyebrow">추천</p>
+                            <h2 className="title">눈여겨볼<strong>추천 자취방</strong></h2>
+                        </Reveal>
                         <Slider label="추천 자취방">
-                            {recommended.map((r) => <Location key={r.id} logement={r} includeFee={filters.includeFee} />)}
+                            {recommendedRooms.map((room) => (
+                                <Location key={room.id} room={room} includeFee={filters.includeFee} />
+                            ))}
                         </Slider>
                     </div>
                 </section>
@@ -74,12 +99,15 @@ function Home() {
 
                 <section className="section tint">
                     <div className="wrap">
-                        <Reveal><p className="eyebrow">신축</p><h2 className="title">새로 지은<strong>깨끗한 방</strong></h2></Reveal>
+                        <Reveal>
+                            <p className="eyebrow">신축</p>
+                            <h2 className="title">새로 지은<strong>깨끗한 방</strong></h2>
+                        </Reveal>
                         <Slider label="신축 방">
-                            {newest.map((r) => (
-                                <div key={r.id}>
-                                    <Location logement={r} includeFee={filters.includeFee} />
-                                    <p className="built">{r.builtYear}년 준공 (예시) · {r.zone}</p>
+                            {newestRooms.map((room) => (
+                                <div key={room.id}>
+                                    <Location room={room} includeFee={filters.includeFee} />
+                                    <p className="built">{room.builtYear}년 준공 (예시) · {room.zone}</p>
                                 </div>
                             ))}
                         </Slider>

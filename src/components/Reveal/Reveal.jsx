@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './Reveal.css';
 
 // 화면에 들어오면 아래에서 떠오른다. 지원하지 않는 환경에서는 바로 보여준다.
-function Reveal({ children, className = '', as: Tag = 'div', ...rest }) {
+function Reveal({ children, className = '', as: Element = 'div', ...rest }) {
     const ref = useRef(null);
     const [visible, setVisible] = useState(typeof IntersectionObserver === 'undefined');
 
@@ -16,9 +16,9 @@ function Reveal({ children, className = '', as: Tag = 'div', ...rest }) {
     }, [visible]);
 
     return (
-        <Tag ref={ref} className={`reveal ${visible ? 'visible' : ''} ${className}`} {...rest}>
+        <Element ref={ref} className={`reveal ${visible ? 'visible' : ''} ${className}`} {...rest}>
             {children}
-        </Tag>
+        </Element>
     );
 }
 
