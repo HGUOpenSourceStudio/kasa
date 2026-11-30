@@ -1,54 +1,30 @@
-import { Component } from 'react';
+import { useState } from 'react';
 import './Carousel.scss';
 
-class Carousel extends Component {
-    constructor(props) {
-        super(props);
-        this.props = props;
-        this.state = { pictures: [], current_position: 0 };
-    }
-    
-    componentDidMount() {
-        this.setState({ pictures: this.props.pictures, current_position: 0 });
-    }
+function Carousel({ pictures }) {
+    const [position, setPosition] = useState(0);
+    const total = pictures.length;
+    const buttonStyle = { display: total > 1 ? 'block' : 'none' };
 
-    handleClickPrevious = () => {
-        this.setState((state) => {
-            const new_position = state.current_position - 1 < 0 ? this.props.pictures.length - 1 : state.current_position - 1;
-            return { current_position: new_position };
-        });
-    }
+    // 처음과 끝은 서로 이어진다.
+    const showPrevious = () => setPosition((current) => (current - 1 + total) % total);
+    const showNext = () => setPosition((current) => (current + 1) % total);
 
-    handleClickNext = () => {
-        this.setState((state) => {
-            const new_position = state.current_position + 1 >= this.props.pictures.length ? 0 : state.current_position + 1;
-            return { current_position: new_position };
-        });
-    }
-
-    render() {
-        let displayButton = false;
-
-        if (this.state.pictures.length > 1) {
-            displayButton = true;
-        }
-
-        return (
-            <div className="App-carousel" style={{ backgroundImage: 'url(' + this.state.pictures[this.state.current_position] + ')' }}>
-                <div className="App-carousel-navigation">
-                    <div className="App-carousel-navigation-previous">
-                        <i className="fa-solid fa-chevron-left" onClick={this.handleClickPrevious} style={{ display: displayButton ? 'block' : 'none' }}></i>
-                    </div>
-                    <div className="App-carousel-navigation-next">
-                        <i className="fa-solid fa-chevron-right" onClick={this.handleClickNext} style={{ display: displayButton ? 'block' : 'none' }}></i>
-                    </div>
+    return (
+        <div className="App-carousel" style={{ backgroundImage: `url(${pictures[position]})` }}>
+            <div className="App-carousel-navigation">
+                <div className="App-carousel-navigation-previous">
+                    <i className="fa-solid fa-chevron-left" onClick={showPrevious} style={buttonStyle}></i>
                 </div>
-                <div className='App-carousel-pagination'>
-                    <p>{this.state.current_position + 1}/{this.state.pictures.length}</p>
+                <div className="App-carousel-navigation-next">
+                    <i className="fa-solid fa-chevron-right" onClick={showNext} style={buttonStyle}></i>
                 </div>
             </div>
-        );
-    }
+            <div className="App-carousel-pagination">
+                <p>{position + 1}/{total}</p>
+            </div>
+        </div>
+    );
 }
 
 export default Carousel;
