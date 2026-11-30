@@ -5,7 +5,7 @@
 
 ## 배포 주소
 
-추가 예정
+https://kasa-92qg.vercel.app/
 
 ## 실행 방법
 
