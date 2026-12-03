@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './Compare.css';
 import Reveal from '../Reveal/Reveal';
+import RentTrend from '../RentTrend/RentTrend';
 import { ZONES, zoneAverages } from '../../utils/rooms';
 import { uiImage } from '../../utils/images';
 
@@ -59,6 +60,7 @@ function Compare() {
                         onChange={(event) => setPosition(Number(event.target.value))}
                     />
                 </Reveal>
+                <RentTrend />
             </div>
         </section>
     );

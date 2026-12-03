@@ -3,6 +3,9 @@ import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 import rooms from '../../assets/data/logements.json';
 
+// 홈 화면 테스트에서는 월세 통계를 받아 오지 않는다. 요청은 응답 없이 대기 상태로 둔다.
+jest.mock('axios', () => ({ __esModule: true, default: { get: () => new Promise(() => {}) } }));
+
 const renderAt = (url) => render(<MemoryRouter initialEntries={[url]}><Home /></MemoryRouter>);
 const results = () => within(screen.getByRole('region', { name: '검색 결과' }));
 const cards = () => results().queryAllByRole('link', { name: /보증금/ });

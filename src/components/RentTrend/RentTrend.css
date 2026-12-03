@@ -1,0 +1,33 @@
+.rent-trend { grid-column: 1 / -1; padding: 28px; border: 1px solid #ecebe8; border-radius: var(--radius); background: #fff; }
+.rent-trend-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.rent-trend-head h3 { margin: 0; font-size: 22px; word-break: keep-all; }
+.rent-trend-regions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rent-trend-regions .pill { padding: 8px 16px; font-size: 14px; }
+
+.rent-trend-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; align-items: center; }
+.rent-trend-number { margin: 0; }
+.rent-trend-number strong { display: block; font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rent-trend-number span, .rent-trend-source { color: var(--muted); font-size: 13px; }
+.rent-trend-change { margin: 8px 0 0; word-break: keep-all; }
+.rent-trend-source { margin: 20px 0 0; line-height: 1.6; }
+.rent-trend-error p { margin: 0 0 12px; }
+
+.rent-trend-table { margin-top: 16px; font-size: 14px; }
+.rent-trend-table summary { cursor: pointer; color: var(--muted); }
+.rent-trend-table table { margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rent-trend-table th, .rent-trend-table td { padding: 4px 20px 4px 0; text-align: left; border-bottom: 1px solid #ecebe8; }
+.rent-trend-table th { font-weight: 400; color: var(--muted); }
+
+.rent-trend-chart { width: 100%; max-height: 220px; overflow: visible; }
+.rent-trend-axis { stroke: #d8d5d0; stroke-width: 1; }
+.rent-trend-line { fill: none; stroke: var(--accent-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.rent-trend-dot { fill: var(--accent-strong); stroke: #fff; stroke-width: 2; }
+.rent-trend-value { fill: var(--ink); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rent-trend-month { fill: var(--muted); font-size: 11px; }
+.rent-trend-hit { fill: transparent; cursor: default; }
+.rent-trend-hit:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+
+@media (max-width: 700px) {
+    .rent-trend { padding: 20px; }
+    .rent-trend-result { grid-template-columns: 1fr; gap: 20px; }
+}
