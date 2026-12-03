@@ -7,16 +7,20 @@
         align-items: center;
         justify-content: space-between;
         flex-direction: row;
-        background-color: #FF6060;
-        color: #fff;
-        padding: 0px 20px;
-        border-radius: 5px;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        padding: 0px 4px;
         font-size: 15px;
         position: relative;
         z-index: 1;
 
+        .App-collapse-title h2 {
+            font-family: var(--serif);
+            font-weight: 300;
+        }
+
         .App-collapse-button {
-            font-size: 30px;
+            font-size: 18px;
             cursor: pointer;
 
             i {
@@ -26,10 +30,9 @@
     }
     
     .App-collapse-body {
-        background-color: #F6F6F673;
-        border-radius: 10px 5px;
         white-space: pre-wrap;
-        padding: 0px 30px;
+        padding: 0px 4px;
+        line-height: 1.8;
         overflow-y: hidden;
         transition: all 0.3s ease-in-out;
         transform: translateY(-50px);

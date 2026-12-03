@@ -161,18 +161,15 @@ function RentTrend() {
     }, [region, attempt]);
 
     return (
-        <div className="rent-trend">
+        <section className="rent-trend">
+            <div className="wrap">
             <div className="rent-trend-head">
-                <div>
-                    <p className="eyebrow">공식 통계</p>
-                    <h3>포항 월세, 요즘 오르고 있을까요?</h3>
-                </div>
+                <h2 className="eyebrow">포항 월세 추이</h2>
                 <div className="rent-trend-regions" role="group" aria-label="월세 추이를 볼 지역">
                     {REGIONS.map(({ id, label }) => (
                         <button
                             type="button"
                             key={id}
-                            className={id === region ? 'pill' : 'pill ghost'}
                             aria-pressed={id === region}
                             onClick={() => setRegion(id)}
                         >
@@ -194,7 +191,8 @@ function RentTrend() {
             <p className="rent-trend-source">
                 출처: 한국부동산원 부동산통계정보시스템(R-ONE) 월세가격지수. 지수는 월세 수준의 변화를 나타내며 금액이 아닙니다.
             </p>
-        </div>
+            </div>
+        </section>
     );
 }
 
