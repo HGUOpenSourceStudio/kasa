@@ -1,10 +1,13 @@
-import { render, screen, fireEvent, within, act } from '@testing-library/react';
+import { render, screen, fireEvent, within, act, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import axios from 'axios';
 import Home from './Home';
+import { RentDealsProvider } from '../../components/RentDeals/RentDealsContext';
 import rooms from '../../assets/data/logements.json';
 
-// 월세 추이는 RentTrend.test.jsx에서 따로 확인한다. 여기서는 응답이 오지 않는 상태로 둔다.
-jest.mock('axios', () => ({ __esModule: true, default: { get: () => new Promise(() => {}) } }));
+// 월세 추이는 RentTrend.test.jsx에서 따로 확인한다. 여기서는 따로 정하지 않으면 응답이 오지 않는 상태로 둔다.
+jest.mock('axios', () => ({ __esModule: true, default: { get: jest.fn() } }));
+const pending = () => new Promise(() => {});
 // 부드러운 스크롤은 실제 브라우저의 화면 크기 측정이 필요해서 테스트에서는 끈다.
 jest.mock('lenis', () => ({ __esModule: true, default: class { destroy() {} } }));
 
@@ -16,7 +19,10 @@ const zoneLinks = () => within(screen.getByRole('group', { name: '동네로 바�
 const openMoreFilters = () => fireEvent.click(results().getByRole('button', { name: /조건 더 보기/ }));
 
 beforeAll(() => { window.HTMLMediaElement.prototype.pause = () => {}; });
-beforeEach(() => window.localStorage.clear());
+beforeEach(() => {
+    window.localStorage.clear();
+    axios.get.mockImplementation(pending);
+});
 
 test('선택이 없으면 전체 방을 보여준다', () => {
     renderAt('/');
@@ -117,4 +123,39 @@ test('깨진 찜 저장값이 있어도 화면이 동작한다', () => {
 test('월세 추이 구역이 있다', () => {
     renderAt('/');
     expect(screen.getByRole('group', { name: '월세 추이를 볼 지역' })).toBeInTheDocument();
+});
+
+// ---- 동네 실거래 월세 (국토교통부 실거래가 API)
+const DEALS = {
+    from: '2026-09',
+    to: '2026-11',
+    months: 3,
+    zones: {
+        '한동대 앞': { count: 9, medianRent: 38, medianDeposit: 500 },
+        '양덕동': { count: 56, medianRent: 37.5, medianDeposit: 500 },
+        '장성동': { count: 0, medianRent: null, medianDeposit: null },
+    },
+};
+const renderWithDeals = () => render(<MemoryRouter><RentDealsProvider><Home /></RentDealsProvider></MemoryRouter>);
+const cardsIn = (zone) => cards().filter((card) => card.textContent.includes(`${zone} ·`));
+
+test('방마다 그 동네의 실거래 월세를 보여 주고, 거래가 없는 동네에는 표시하지 않는다', async () => {
+    axios.get.mockImplementation((url) => (url === '/api/rent-deals' ? Promise.resolve({ data: DEALS }) : pending()));
+    renderWithDeals();
+
+    const handong = cardsIn('한동대 앞');
+    expect(await within(handong[0]).findByText('한동대 앞 실거래 월세 중앙값 38만원 · 최근 3개월 9건')).toBeInTheDocument();
+    cardsIn('양덕동').forEach((card) => expect(card).toHaveTextContent('양덕동 실거래 월세 중앙값 37.5만원 · 최근 3개월 56건'));
+    cardsIn('장성동').forEach((card) => expect(card).not.toHaveTextContent('실거래'));
+    // 방이 12개여도 요청은 한 번만 보낸다.
+    expect(axios.get.mock.calls.filter(([url]) => url === '/api/rent-deals')).toHaveLength(1);
+});
+
+test('실거래 정보를 받지 못해도 방 목록은 그대로 보인다', async () => {
+    axios.get.mockImplementation((url) => (url === '/api/rent-deals' ? Promise.reject(new Error('503')) : pending()));
+    renderWithDeals();
+
+    await waitFor(() => expect(axios.get).toHaveBeenCalledWith('/api/rent-deals'));
+    expect(cards()).toHaveLength(rooms.length);
+    cards().forEach((card) => expect(card).not.toHaveTextContent('실거래'));
 });

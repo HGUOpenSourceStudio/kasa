@@ -4,6 +4,7 @@ import './RoomSection.css';
 import Reveal from '../Reveal/Reveal';
 import FavoriteButton from '../FavoriteButton/FavoriteButton';
 import { formatPrice } from '../../utils/rooms';
+import { useRentDeals } from '../RentDeals/RentDealsContext';
 import useOnScroll, { setEnterProgress } from '../../hooks/useOnScroll';
 
 const SHOWN_OPTIONS = 4;
@@ -20,6 +21,10 @@ function RoomSection({ room, includeFee = false, flip = false }) {
     const shownOptions = room.options.slice(0, SHOWN_OPTIONS);
     const hiddenCount = room.options.length - shownOptions.length;
 
+    // 그 동네의 실제 월세 계약 수준. 받지 못했거나 거래가 없으면 보여 주지 않는다.
+    const { status, deal, months } = useRentDeals(room.zone);
+    const showDeal = status === 'ready' && deal !== null && deal.count > 0;
+
     return (
         <Reveal as="article" className={flip ? 'room flip' : 'room'} aria-label={room.title}>
             <div className="room-photos" ref={photos}>
@@ -30,6 +35,11 @@ function RoomSection({ room, includeFee = false, flip = false }) {
                         <p className="room-price">
                             {formatPrice(room, includeFee)} <span>만원 · {room.zone} · {room.tags[0]}</span>
                         </p>
+                        {showDeal && (
+                            <p className="m-0 mt-1 text-[13px] opacity-85">
+                                {room.zone} 실거래 월세 중앙값 {deal.medianRent}만원 · 최근 {months}개월 {deal.count}건
+                            </p>
+                        )}
                         <Link className="arrow-link on-photo" to={detailPath}>자세히 보기</Link>
                     </div>
                     <FavoriteButton id={room.id} title={room.title} className="room-favorite" />
