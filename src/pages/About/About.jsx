@@ -1,4 +1,3 @@
-import './About.scss';
 import Navbar from '../../components/Navbar/Navbar';
 import Banner from '../../components/Banner/Banner';
 import Collapse from '../../components/Collapse/Collapse';
@@ -20,7 +19,7 @@ function About() {
                 <Banner backgroundImage={aboutBannerImage} textTitle="" />
             </header>
             <main>
-                <div className="App-collapses-container">
+                <div className="mb-5 mt-2.5 flex flex-col gap-5">
                     {SECTIONS.map(({ title, text }) => <Collapse key={title} title={title} text={text} />)}
                 </div>
             </main>

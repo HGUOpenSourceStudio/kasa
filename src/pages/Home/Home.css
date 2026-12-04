@@ -1,6 +1,5 @@
 /* 고정된 상단 메뉴의 높이. 필터 줄이 그 바로 아래에 붙는다. */
 .home { --header-h: 72px; }
-.home .site-footer { width: 100%; margin-left: 0; }
 
 /* 제목은 왼쪽 위, 글과 링크는 화면 오른쪽 절반에서 시작한다. */
 .home-intro { display: grid; grid-template-columns: 1fr 1fr; padding-block: var(--section); }

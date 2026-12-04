@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import './Favorites.css';
 import Navbar from '../../components/Navbar/Navbar';
 import Footer from '../../components/Footer/Footer';
 import Locations from '../../components/Locations/Locations';
@@ -20,7 +19,7 @@ function Favorites() {
                 {hasFavorites ? (
                     <Locations rooms={favoriteRooms} />
                 ) : (
-                    <div className="favorites-empty">
+                    <div className="mb-[60px] mt-6 rounded bg-paper p-14 text-center">
                         <p>아직 찜한 방이 없습니다.</p>
                         <Link className="pill" to="/">방 둘러보기</Link>
                     </div>
