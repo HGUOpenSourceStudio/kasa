@@ -14,6 +14,7 @@ module.exports = {
                 navy: 'var(--navy)',
                 line: 'var(--line)',
                 heart: 'var(--heart)',
+                danger: 'var(--danger)',
                 'navy-muted': '#a9a493',
             },
             fontFamily: {

@@ -125,6 +125,64 @@ test('월세 추이 구역이 있다', () => {
     expect(screen.getByRole('group', { name: '월세 추이를 볼 지역' })).toBeInTheDocument();
 });
 
+// ---- 월세 범위 입력 폼
+const typeRent = (label, value) => fireEvent.change(results().getByLabelText(label), { target: { value } });
+const applyRent = () => fireEvent.click(results().getByRole('button', { name: '적용' }));
+
+test('월세 범위를 입력하고 적용하면 그 범위의 방만 보인다', () => {
+    renderAt('/');
+    openMoreFilters();
+    typeRent('최소 월세', '40');
+    typeRent('최대 월세', '50');
+    applyRent();
+
+    const expected = count((r) => r.monthlyRent >= 40 && r.monthlyRent <= 50);
+    expect(expected).toBeGreaterThan(0);
+    expect(expected).toBeLessThan(rooms.length);
+    expect(cards()).toHaveLength(expected);
+    expect(results().queryByRole('alert')).not.toBeInTheDocument();
+    expect(results().getByRole('button', { name: '조건 더 보기 (2)' })).toBeInTheDocument();
+});
+
+test('최소가 최대보다 크면 이유를 알려 주고 조건을 바꾸지 않는다', () => {
+    renderAt('/');
+    openMoreFilters();
+    typeRent('최소 월세', '50');
+    typeRent('최대 월세', '40');
+    applyRent();
+
+    expect(results().getByRole('alert')).toHaveTextContent('최소 금액이 최대 금액보다 클 수 없습니다.');
+    expect(results().getByLabelText('최소 월세')).toHaveAttribute('aria-invalid', 'true');
+    expect(cards()).toHaveLength(rooms.length);
+
+    // 고쳐서 다시 적용하면 안내가 사라진다.
+    typeRent('최소 월세', '30');
+    applyRent();
+    expect(results().queryByRole('alert')).not.toBeInTheDocument();
+    expect(cards()).toHaveLength(count((r) => r.monthlyRent >= 30 && r.monthlyRent <= 40));
+});
+
+test('숫자가 아닌 값을 넣으면 이유를 알려 준다', () => {
+    renderAt('/');
+    openMoreFilters();
+    typeRent('최대 월세', '45만원');
+    applyRent();
+    expect(results().getByRole('alert')).toHaveTextContent('금액은 숫자만 입력해 주세요.');
+    expect(cards()).toHaveLength(rooms.length);
+});
+
+test('주소의 월세 조건이 입력칸에 보이고, 초기화하면 비워진다', () => {
+    renderAt('/?minRent=40&maxRent=50');
+    openMoreFilters();
+    expect(results().getByLabelText('최소 월세')).toHaveValue('40');
+    expect(results().getByLabelText('최대 월세')).toHaveValue('50');
+
+    fireEvent.click(results().getByRole('button', { name: '초기화' }));
+    expect(results().getByLabelText('최소 월세')).toHaveValue('');
+    expect(results().getByLabelText('최대 월세')).toHaveValue('');
+    expect(cards()).toHaveLength(rooms.length);
+});
+
 // ---- 동네 실거래 월세 (국토교통부 실거래가 API)
 const DEALS = {
     from: '2026-09',
