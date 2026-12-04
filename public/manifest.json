@@ -1,6 +1,6 @@
 {
-  "short_name": "Kasa",
-  "name": "Kasa",
+  "short_name": "Homez",
+  "name": "Homez — 대학가 자취방 찾기",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#FF6060",
-  "background_color": "#ffffff"
+  "theme_color": "#E8E6DF",
+  "background_color": "#E8E6DF"
 }
