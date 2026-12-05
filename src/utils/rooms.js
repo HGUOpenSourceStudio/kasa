@@ -70,21 +70,6 @@ export function filterRooms(list, filters) {
     });
 }
 
-export function zoneAverages(zone) {
-    const zoneRooms = rooms.filter((room) => room.zone === zone);
-    const average = (key) => {
-        const total = zoneRooms.reduce((sum, room) => sum + room[key], 0);
-        return Math.round(total / zoneRooms.length);
-    };
-
-    return {
-        count: zoneRooms.length,
-        deposit: average('deposit'),
-        monthlyRent: average('monthlyRent'),
-        maintenanceFee: average('maintenanceFee'),
-    };
-}
-
 // 검색 조건은 state가 아니라 URL에 저장한다.
 export function useRoomFilter() {
     const [searchParams, setSearchParams] = useSearchParams();

@@ -1,0 +1,27 @@
+.filter-bar { position: sticky; top: var(--header-h, 0px); z-index: 1000; background: var(--bg); font-size: 14px; transition: top .45s ease; }
+/* 메뉴가 숨으면 그 자리로 올라간다. */
+.nav-hidden .filter-bar { top: 0; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 14px; }
+.filter-count { margin: 0 0 0 auto; color: var(--muted); }
+.filter-count b { color: var(--ink); font-weight: 600; }
+.link-button { padding: 6px 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.link-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 줄 안에서는 칩을 테두리 없는 글자로 보여 주고, 고른 지역에만 밑줄을 긋는다. */
+.filter-bar .region-filter { gap: 4px 24px; }
+.filter-bar .region-chip { position: relative; padding: 6px 0; border: 0; border-bottom: 1px solid transparent; color: var(--muted); }
+.filter-bar .region-chip.checked { background: none; color: var(--ink); border-bottom-color: var(--ink); }
+.filter-bar .region-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.filter-bar .region-chip:focus-within { outline: 2px solid var(--ink); outline-offset: 4px; }
+.filter-bar .map-icon { padding: 6px 0; border: 0; font-size: inherit; font-weight: 400; }
+
+.filter-more { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 32px; padding-block: 6px 18px; }
+.field { display: grid; gap: 2px; }
+.field span { font-size: 12px; color: var(--muted); }
+.field select { padding: 6px 4px 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: inherit; cursor: pointer; }
+.filter-options { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0 0 6px; border: 0; }
+.filter-options legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.filter-options label, .switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.switch { padding-bottom: 6px; }
+.filter-options input, .switch input { accent-color: var(--ink); }
+.filter-more > .link-button { margin-left: auto; }

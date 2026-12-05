@@ -1,23 +1,22 @@
-import { useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 
-import './Lodgement.scss';
 import './Lodgement.css';
 import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
 import Navbar from '../../components/Navbar/Navbar';
-import Carousel from '../../components/Carousel/Carousel';
-import Tag from '../../components/Tag/Tag';
-import Collapse from '../../components/Collapse/Collapse';
 import Footer from '../../components/Footer/Footer';
+import Reveal from '../../components/Reveal/Reveal';
 import { rooms } from '../../utils/rooms';
+import useOnScroll, { setEnterProgress, setScrollAway } from '../../hooks/useOnScroll';
+import useSmoothScroll from '../../hooks/useSmoothScroll';
 
 const MAX_RATING = 5;
 
 // 별 5개 중 평점만큼 색을 칠한다.
 function Rating({ rating }) {
     return Array.from({ length: MAX_RATING }, (_, index) => {
-        const color = index < rating ? 'star-red' : 'star-grey';
-        return <i className={`fa-solid fa-star star ${color}`} key={index}></i>;
+        const state = index < rating ? 'on' : 'off';
+        return <i className={`fa-solid fa-star star ${state}`} key={index} aria-hidden="true"></i>;
     });
 }
 
@@ -26,50 +25,82 @@ function Lodgement() {
     const { id } = useParams();
     const room = rooms.find((candidate) => candidate.id === id);
 
+    const hero = useRef(null);
+    const gallery = useRef(null);
+    // 첫 사진은 스크롤의 절반 속도로 내려가며 사라지고, 사진 묶음은 화면에 들어오며 커진다.
+    useOnScroll(hero, setScrollAway);
+    useOnScroll(gallery, setEnterProgress);
+    useSmoothScroll();
+
     // 없는 방의 주소로 들어오면 404 페이지로 보낸다.
     useEffect(() => {
         if (!room) navigate('/404');
     }, [room, navigate]);
 
+    // 목록을 내려 보다가 들어와도 맨 위에서 시작한다.
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [id]);
+
     if (!room) return null;
 
+    const [mainPhoto, ...otherPhotos] = room.pictures;
+
     return (
-        <div className="App-page">
-            <header>
-                <Navbar />
-                <Carousel pictures={room.pictures} />
-            </header>
+        <div className="lodgement">
+            <Navbar overlay />
             <main>
-                <div className="lodgement-main-content">
-                    <div className="lodgement-title-description">
-                        <div className="lodgement-heading">
-                            <h1 className="lodgement-title">{room.title}</h1>
-                            <FavoriteButton id={room.id} title={room.title} />
+                <section className="lodgement-hero" ref={hero}>
+                    <div className="lodgement-hero-media">
+                        <img src={mainPhoto} alt={`${room.title} 내부 사진`} />
+                    </div>
+                    <div className="lodgement-hero-caption">
+                        <div>
+                            <p>{room.zone} · {room.tags[0]}</p>
+                            <h1 className="title">{room.title}</h1>
                         </div>
-                        <p className="lodgement-location">{room.address}</p>
-                        <dl className="lodgement-price">
-                            <div><dt>보증금</dt><dd>{room.deposit}만원</dd></div>
-                            <div><dt>월세</dt><dd>{room.monthlyRent}만원</dd></div>
+                        <FavoriteButton id={room.id} title={room.title} />
+                    </div>
+                </section>
+
+                <section className="lodgement-intro wrap">
+                    <Reveal as="h2" className="title">보증금 {room.deposit}만원<br />월세 {room.monthlyRent}만원</Reveal>
+                    <Reveal className="lodgement-intro-text">
+                        <p className="lead">{room.description}</p>
+                        <dl className="lodgement-facts">
                             <div><dt>관리비</dt><dd>{room.maintenanceFee}만원</dd></div>
+                            <div><dt>준공</dt><dd>{room.builtYear}년</dd></div>
+                            <div><dt>주소</dt><dd>{room.address}</dd></div>
+                            <div><dt>임대인</dt><dd>{room.host.name}</dd></div>
+                            <div>
+                                <dt>평점</dt>
+                                <dd aria-label={`${MAX_RATING}점 중 ${room.rating}점`}><Rating rating={room.rating} /></dd>
+                            </div>
                         </dl>
-                        <div className="lodgement-tags">
-                            {room.tags.map((tag, index) => <Tag key={index} name={tag} />)}
+                        <div className="lodgement-links">
+                            <Link className="arrow-link" to={`/map?zone=${encodeURIComponent(room.zone)}`}>{room.zone} 지도 보기</Link>
+                            <Link className="arrow-link" to="/">다른 방 보기</Link>
                         </div>
+                    </Reveal>
+                </section>
+
+                <section className="lodgement-gallery wrap" ref={gallery} aria-label="사진">
+                    <div className="lodgement-photo">
+                        <img src={room.cover} alt={`${room.title} 건물 사진`} loading="lazy" />
                     </div>
-                    <div className="lodgement-description-host-notation">
-                        <div className="lodgement-host">
-                            <h4 className="lodgement-host-name">{room.host.name}</h4>
-                            <img className="lodgement-host-image" src={room.host.picture} alt={room.host.name} />
+                    {otherPhotos.map((photo, index) => (
+                        <div className="lodgement-photo" key={photo}>
+                            <img src={photo} alt={`${room.title} 내부 사진 ${index + 2}`} loading="lazy" />
                         </div>
-                        <div className="lodgement-notation">
-                            <Rating rating={room.rating} />
-                        </div>
-                    </div>
-                </div>
-                <div className="lodgement-description-collapses">
-                    <Collapse title="상세 설명" text={room.description} />
-                    <Collapse title="옵션" text={room.options.join('\n')} />
-                </div>
+                    ))}
+                </section>
+
+                <section className="lodgement-options wrap">
+                    <Reveal as="h2" className="title">갖춰진 것</Reveal>
+                    <Reveal as="ul" className="lodgement-option-list" aria-label="옵션">
+                        {room.options.map((option) => <li key={option}>{option}</li>)}
+                    </Reveal>
+                </section>
             </main>
             <Footer />
         </div>

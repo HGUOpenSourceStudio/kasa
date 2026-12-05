@@ -1,31 +1,42 @@
-.lodgement-price {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 20px 0 0;
-}
+.lodgement .site-footer { width: 100%; margin-left: 0; }
 
-.lodgement-price div {
-    padding: 10px 18px;
-    background: #f6f6f6;
-    border-radius: 8px;
-}
+/* 첫 화면: 사진이 화면을 채우고 이름은 왼쪽 아래에 흰 글씨로 올라간다. */
+.lodgement-hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--navy); color: #fff; }
+.lodgement-hero-media { position: absolute; inset: 0; transform: translateY(var(--hero-shift, 0)); opacity: var(--hero-fade, 1); will-change: transform, opacity; }
+.lodgement-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lodgement-hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .3), transparent 30%, transparent 50%, rgb(0 0 0 / .6)); }
+.lodgement-hero-caption { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 32px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.lodgement-hero-caption p { margin: 0 0 12px; }
+.lodgement-hero-caption .title { margin: 0; max-width: 12em; font-size: clamp(38px, 5.6vw, 80px); }
+.lodgement-hero .favorite { flex: none; border-radius: var(--radius); background: #fff; }
+.lodgement-hero .favorite:focus-visible { outline-color: #fff; }
 
-.lodgement-price dt {
-    color: #666;
-    font-size: 13px;
-}
+/* 금액은 왼쪽 위에 크게, 설명과 정보는 화면 오른쪽 절반에서 시작한다. */
+.lodgement-intro, .lodgement-options { display: grid; grid-template-columns: 1fr 1fr; padding-block: var(--section); }
+.lodgement-intro .title { font-variant-numeric: tabular-nums; }
+.lodgement-intro-text { margin-top: clamp(80px, 14vw, 220px); padding-left: 4px; }
+.lodgement-facts { max-width: 30em; margin: 40px 0; }
+.lodgement-facts div { display: flex; justify-content: space-between; gap: 24px; padding-block: 12px; border-top: 1px solid var(--line); }
+.lodgement-facts div:last-child { border-bottom: 1px solid var(--line); }
+.lodgement-facts dt { flex: none; color: var(--muted); }
+.lodgement-facts dd { margin: 0; text-align: right; word-break: keep-all; }
+.lodgement-facts .star { font-size: 13px; margin-left: 2px; }
+.lodgement-facts .star.off { color: var(--line); }
+.lodgement-links { display: grid; justify-items: start; gap: 12px; }
 
-.lodgement-price dd {
-    margin: 4px 0 0;
-    color: #ff6060;
-    font-weight: 700;
-}
+/* 사진 묶음: 화면 폭을 나눠 채우고 하나 걸러 길이를 달리해 아래를 엇갈리게 한다. 들어오는 동안 틀이 커진다. */
+.lodgement-gallery { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-items: start; transform: scale(calc(.9 + .1 * var(--enter, 1))); transform-origin: center top; will-change: transform; }
+.lodgement-photo { height: min(62vh, 640px); overflow: hidden; background: var(--paper); }
+.lodgement-photo:nth-child(even) { height: calc(min(62vh, 640px) + 40px); }
+.lodgement-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.1 - .1 * var(--enter, 1))); }
 
-/* 한글 이름이 한 글자씩 줄바꿈되지 않도록 한다. */
-.lodgement-host-name {
-    white-space: nowrap;
-}
+.lodgement-option-list { margin: clamp(80px, 14vw, 220px) 0 0; padding: 0 0 0 4px; max-width: 30em; list-style: none; columns: 2; column-gap: 32px; }
+.lodgement-option-list li { padding-block: 12px; border-top: 1px solid var(--line); break-inside: avoid; }
 
-.lodgement-heading { display: flex; align-items: center; gap: 12px; }
-.lodgement-heading .favorite { background: var(--paper); flex: none; }
+@media (max-width: 720px) {
+    .lodgement-intro, .lodgement-options { grid-template-columns: 1fr; }
+    .lodgement-intro-text, .lodgement-option-list { margin-top: 32px; padding-left: 0; }
+    .lodgement-gallery { grid-auto-flow: row; }
+    .lodgement-photo, .lodgement-photo:nth-child(even) { height: 56vh; }
+    .lodgement-photo:nth-child(even) { margin-left: 20%; }
+}

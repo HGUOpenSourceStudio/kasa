@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import logo from '../../assets/img/logo-white.svg';
 import './Footer.css';
 import { ZONES } from '../../utils/rooms';
 import { ISSUES_URL, REPO_URL } from '../../utils/links';
@@ -9,7 +8,7 @@ function Footer() {
         <footer className="site-footer">
             <div className="wrap footer-grid">
                 <div>
-                    <img src={logo} alt="Homez" width="140" />
+                    <span className="wordmark">HOMEZ</span>
                     <p>대학가 자취방을 한눈에 비교하는<br />학생 팀 프로젝트</p>
                 </div>
                 <div>

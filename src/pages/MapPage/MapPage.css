@@ -7,12 +7,12 @@
 }
 
 .map-toolbar a {
-    color: #ff6060;
-    font-weight: 600;
+    color: var(--ink);
+    font-weight: 500;
 }
 
 .map-count {
-    color: #666;
+    color: var(--muted);
     font-size: 14px;
 }
 
@@ -20,5 +20,4 @@
     height: 65vh;
     min-height: 360px;
     margin-bottom: 30px;
-    border-radius: 10px;
 }

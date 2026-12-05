@@ -19,7 +19,7 @@ npm run build
 
 ## Open API
 
-지역 비교 구역의 "포항 월세 추이"는 한국부동산원 R-ONE **월세가격지수** API에서 받아 옵니다.
+홈의 "포항 월세 추이" 구역은 한국부동산원 R-ONE **월세가격지수** API에서 받아 옵니다.
 브라우저가 직접 호출하지 않고 서버 함수(`api/rent-index.mjs`)가 대신 호출합니다.
 
 - `npm run dev`만 실행하면 `/api/rent-index`도 함께 동작합니다.
@@ -33,12 +33,14 @@ npm run build
 - 지역 다중 선택과 조건 필터 (URL에 유지)
 - 지도 페이지 `/map`, 찜 목록
 - 포항 북구·남구 월세가격지수 추이 (R-ONE Open API)
-- 첫 화면 디자인 개편
+- 홈과 상세 페이지 디자인 개편 (화면을 채우는 사진과 영상, 스크롤 연출)
 
-매물, 지역 평균, 후기는 **예시 데이터**이며 실제 정보가 아닙니다. 영상과 이미지는 생성형 AI로 만들었습니다.
+매물은 **예시 데이터**이며 실제 정보가 아닙니다. 영상과 방 사진은 생성형 AI로 만들었습니다.
 
 ## 출처와 라이선스
 
 [m4thieugit/kasa.openclassrooms](https://github.com/m4thieugit/kasa.openclassrooms) (Copyright (c) 2024 Mathieu)의 fork이며 [MIT License](LICENSE)를 따릅니다.
+
+화면 구성과 스크롤 연출은 [Velaa Private Island](https://www.velaaprivateisland.com/) 웹사이트를 참고해 직접 구현했습니다. 부드러운 스크롤에는 [Lenis](https://github.com/darkroomengineering/lenis)(MIT)를 사용합니다.
 
 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어 주세요.

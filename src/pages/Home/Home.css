@@ -1,6 +1,19 @@
+/* 고정된 상단 메뉴의 높이. 필터 줄이 그 바로 아래에 붙는다. */
+.home { --header-h: 72px; }
 .home .site-footer { width: 100%; margin-left: 0; }
-.results { scroll-margin-top: 70px; }
-.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.results .App-main-locations { padding: 0; background: none; gap: 24px; }
-.empty { padding: 48px; border-radius: var(--radius); background: var(--paper); text-align: center; }
-.built { margin: 10px 4px 0; font-size: 13px; color: var(--muted); }
+
+/* 제목은 왼쪽 위, 글과 링크는 화면 오른쪽 절반에서 시작한다. */
+.home-intro { display: grid; grid-template-columns: 1fr 1fr; padding-block: var(--section); }
+.home-intro .title { grid-column: 1; max-width: 11em; }
+.home-intro-text { grid-column: 2; margin-top: clamp(80px, 14vw, 220px); padding-left: 4px; }
+.home-intro-links { display: grid; justify-items: start; gap: 12px; margin-top: 40px; }
+
+.rooms { scroll-margin-top: var(--header-h); }
+.rooms-list { padding-top: 24px; }
+.empty { padding-block: var(--section); }
+
+@media (max-width: 720px) {
+    .home { --header-h: 60px; }
+    .home-intro { grid-template-columns: 1fr; }
+    .home-intro-text { grid-column: 1; margin-top: 32px; padding-left: 0; }
+}

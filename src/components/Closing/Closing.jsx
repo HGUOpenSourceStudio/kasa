@@ -26,8 +26,7 @@ function Closing() {
             )}
             <div className="closing-shade"></div>
             <Reveal className="closing-content">
-                <h2><span>다음 방,</span><strong>같이 찾아봐요.</strong></h2>
-                <p>궁금한 점이나 개선 아이디어를 남겨 주세요.</p>
+                <h2>다음 방,<br />같이 찾아봐요.</h2>
                 <a className="pill" href={ISSUES_URL} target="_blank" rel="noreferrer">문의하기</a>
             </Reveal>
         </section>
