@@ -1,8 +1,0 @@
-.site-footer { width: 100vw; margin-left: calc(50% - 50vw); background: var(--navy); color: #a9a493; padding-block: 96px 32px; }
-.site-footer .wordmark { display: inline-block; color: var(--bg); }
-.footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 32px; }
-.footer-grid h2 { margin: 0 0 16px; font-size: 13px; font-weight: 400; color: var(--bg); }
-.footer-grid a { display: block; padding-block: 4px; color: inherit; text-decoration: none; }
-.footer-grid a:hover { color: var(--bg); }
-.copyright { margin-top: 96px; font-size: 13px; color: #a9a493; word-break: keep-all; }
-@media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }

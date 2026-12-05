@@ -6,8 +6,10 @@
 .room.flip .room-photo-main { order: 2; }
 .room-photo { position: relative; overflow: hidden; background: var(--paper); }
 .room-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.1 - .1 * var(--enter, 1))); }
-.room-photo-main { height: min(82vh, 860px); min-height: 420px; }
-.room-photo-side { height: calc(min(82vh, 860px) + 40px); min-height: 460px; }
+/* 높이는 화면 높이를 따르되, 좁고 긴 화면(태블릿 세로)에서 가로 사진이 세로로 잘리지 않게 화면 폭으로도 제한한다. */
+.room { --photo-h: min(82vh, 860px, 62vw); }
+.room-photo-main { height: var(--photo-h); }
+.room-photo-side { height: calc(var(--photo-h) + 40px); }
 
 /* 이름과 금액은 사진 왼쪽 아래에 흰 글씨로 올린다. */
 .room-photo-main::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, transparent, rgb(0 0 0 / .62)); pointer-events: none; }
@@ -15,7 +17,8 @@
 .room-title { margin: 0 0 12px; max-width: 12em; font-family: var(--serif); font-size: clamp(32px, 4.2vw, 60px); font-weight: 200; line-height: 1.18; letter-spacing: -.02em; word-break: keep-all; }
 .room-title a { color: inherit; text-decoration: none; }
 .room-title a:focus-visible, .room-caption .arrow-link:focus-visible { outline-color: #fff; }
-.room-price { margin: 0 0 24px; font-variant-numeric: tabular-nums; }
+.room-price { margin: 0; font-variant-numeric: tabular-nums; }
+.room-caption .arrow-link { margin-top: 24px; }
 .room-price span { opacity: .85; }
 .room .room-favorite { position: absolute; z-index: 1; top: 24px; right: 24px; border-radius: var(--radius); background: #fff; }
 
@@ -26,8 +29,8 @@
 @media (max-width: 760px) {
     .room-photos, .room.flip .room-photos { grid-template-columns: 1fr; }
     .room.flip .room-photo-main { order: 0; }
-    .room-photo-main { height: 72vh; }
-    .room-photo-side { height: 46vh; min-height: 0; margin-left: 30%; }
+    .room-photo-main { height: min(72vh, 105vw); }
+    .room-photo-side { height: min(46vh, 70vw); margin-left: 30%; }
     .room.flip .room-photo-side { margin: 0 30% 0 0; }
     .room-options, .room.flip .room-options { margin-left: 0; padding-left: 0; }
     .room-caption { padding: 16px; }

@@ -10,11 +10,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+// 지도, 찜, 소개, 404 페이지의 틀. 홈과 같은 폭(좌우 여백만 둠)을 쓴다.
 .App-page {
   header, main {
     margin: auto;
-    max-width: 1240px;
-    padding: 15px;
+    padding: 15px var(--gutter);
   }
 
   footer {
