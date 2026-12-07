@@ -20,3 +20,4 @@ jobs:
       - run: node --test scripts/check-pr.test.mjs
       - run: node --test scripts/rent-api.test.mjs
       - run: node --test scripts/rent-index.test.mjs
+      - run: node --test scripts/rent-deals.test.mjs

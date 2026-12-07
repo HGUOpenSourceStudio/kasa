@@ -7,11 +7,14 @@ import Page404 from '../pages/Page404/Page404';
 import ErrorPage from '../pages/Error/Error';
 import MapPage from '../pages/MapPage/MapPage';
 import Favorites from '../pages/Favorites/Favorites';
+import { RentDealsProvider } from './RentDeals/RentDealsContext';
 
 function RouterComponent() {
     return (
         <StrictMode>
             <Router>
+                {/* 동네 실거래 요약은 한 번만 받아 방 목록과 상세 페이지가 함께 쓴다. */}
+                <RentDealsProvider>
                 <Routes>
                     <Route path="/" element={<Home />} name="홈" errorElement={<ErrorPage />} />
                     <Route path="/map" element={<MapPage />} name="지도" errorElement={<ErrorPage />} />
@@ -21,6 +24,7 @@ function RouterComponent() {
                     <Route path="/error" element={<ErrorPage />} name="500" errorElement={<ErrorPage />} />
                     <Route path="*" element={<Page404 />} name="404" errorElement={<ErrorPage />} />
                 </Routes>
+                </RentDealsProvider>
             </Router>
         </StrictMode>
     );

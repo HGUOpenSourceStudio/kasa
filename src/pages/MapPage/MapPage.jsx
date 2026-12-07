@@ -6,7 +6,6 @@ import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 
-import './MapPage.css';
 import Navbar from '../../components/Navbar/Navbar';
 import Footer from '../../components/Footer/Footer';
 import RegionFilter from '../../components/RegionFilter/RegionFilter';
@@ -37,13 +36,13 @@ function MapPage() {
                 <Navbar />
             </header>
             <main>
-                <div className="map-toolbar">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                     <RegionFilter selectedZones={filters.zones} onChange={(zones) => setFilters({ zones })} />
-                    <Link to={{ pathname: '/', search: query }}>목록으로</Link>
+                    <Link className="font-medium text-ink" to={{ pathname: '/', search: query }}>목록으로</Link>
                 </div>
-                <p className="map-count">{filteredRooms.length}개의 방 · 위치는 예시 좌표입니다</p>
+                <p className="text-[14px] text-muted">{filteredRooms.length}개의 방 · 위치는 예시 좌표입니다</p>
                 {/* key: 필터가 바뀌면 지도를 새로 만들어 화면 범위를 다시 맞춘다. */}
-                <MapContainer key={query} className="room-map" boundsOptions={{ padding: [40, 40] }} {...mapView}>
+                <MapContainer key={query} className="mb-[30px] h-[65vh] min-h-[360px]" boundsOptions={{ padding: [40, 40] }} {...mapView}>
                     <TileLayer
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
