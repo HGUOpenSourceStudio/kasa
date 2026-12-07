@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import './Intro.css';
-import logoWhite from '../../assets/img/logo-white.svg';
 import { prefersReducedMotion } from '../../utils/motion';
 
 const STORAGE_KEY = 'homez:intro';
@@ -36,7 +35,7 @@ function Intro() {
     if (!show) return null;
     return (
         <button type="button" className="intro" aria-label="인트로 건너뛰기" onClick={() => setShow(false)}>
-            <img src={logoWhite} alt="Homez" />
+            <span className="wordmark">HOMEZ</span>
             <span>대학가 자취방 탐색</span>
         </button>
     );

@@ -4,49 +4,48 @@ import Navbar from '../../components/Navbar/Navbar';
 import Footer from '../../components/Footer/Footer';
 import Intro from '../../components/Intro/Intro';
 import Hero from '../../components/Hero/Hero';
-import SearchBar from '../../components/SearchBar/SearchBar';
-import Locations from '../../components/Locations/Locations';
-import Location from '../../components/Location/Location';
-import MapIcon from '../../components/MapIcon/MapIcon';
 import Reveal from '../../components/Reveal/Reveal';
-import Compare from '../../components/Compare/Compare';
-import ZoneMap from '../../components/ZoneMap/ZoneMap';
-import Slider from '../../components/Slider/Slider';
-import Checkpoints from '../../components/Checkpoints/Checkpoints';
-import Reviews from '../../components/Reviews/Reviews';
+import Statement from '../../components/Statement/Statement';
+import FilterBar from '../../components/FilterBar/FilterBar';
+import RoomSection from '../../components/RoomSection/RoomSection';
+import RentTrend from '../../components/RentTrend/RentTrend';
 import Closing from '../../components/Closing/Closing';
-import Support from '../../components/Support/Support';
-import { rooms, useRoomFilter } from '../../utils/rooms';
+import { ZONES, rooms as allRooms, useRoomFilter } from '../../utils/rooms';
 import { prefersReducedMotion } from '../../utils/motion';
+import useSmoothScroll from '../../hooks/useSmoothScroll';
 
-// 추천: 평점 4점 이상, 신축: 준공 연도가 최근인 6곳
-const recommendedRooms = rooms.filter((room) => Number(room.rating) >= 4);
-const newestRooms = [...rooms].sort((a, b) => b.builtYear - a.builtYear).slice(0, 6);
+// 한마디 구역 뒤로 지나가는 사진: 목록에서 고르게 떨어진 방 네 곳에서 건물과 내부 사진을 번갈아 고른다.
+const WALL_PHOTO_COUNT = 4;
+const WALL_PHOTOS = Array.from({ length: WALL_PHOTO_COUNT }, (_, index) => {
+    const room = allRooms[Math.floor((index * allRooms.length) / WALL_PHOTO_COUNT)];
+    return index % 2 === 0 ? room.cover : room.pictures[0];
+});
 
-function SearchResults({ rooms: foundRooms, includeFee, onReset }) {
-    if (foundRooms.length === 0) {
+function RoomList({ rooms, includeFee, onReset }) {
+    if (rooms.length === 0) {
         return (
-            <div className="empty">
-                <p>조건에 맞는 방이 없습니다.</p>
-                <button type="button" className="pill" onClick={onReset}>조건 초기화</button>
+            <div className="empty wrap">
+                <p className="title">조건에 맞는 방이 없습니다.</p>
+                <button type="button" className="arrow-link" onClick={onReset}>조건 초기화</button>
             </div>
         );
     }
-    return <Locations rooms={foundRooms} includeFee={includeFee} />;
+    // 방마다 사진의 좌우를 번갈아 놓는다.
+    return rooms.map((room, index) => (
+        <RoomSection key={room.id} room={room} includeFee={includeFee} flip={index % 2 === 1} />
+    ));
 }
 
 function Home() {
     const { filters, setFilters, resetFilters, filteredRooms } = useRoomFilter();
-    const resultsSection = useRef(null);
+    const roomsSection = useRef(null);
+    useSmoothScroll();
 
-    const scrollToResults = () => {
+    // 동네를 고르면 그 동네만 남기고 방 목록으로 내려간다. 빈 배열은 전체를 뜻한다.
+    const showZones = (zones) => {
+        setFilters({ zones });
         const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
-        resultsSection.current?.scrollIntoView?.({ behavior });
-    };
-
-    const chooseZone = (zone) => {
-        setFilters({ zones: [zone] });
-        scrollToResults();
+        roomsSection.current?.scrollIntoView?.({ behavior });
     };
 
     return (
@@ -54,71 +53,36 @@ function Home() {
             <Intro />
             <Navbar overlay />
             <main>
-                <Hero>
-                    <SearchBar
-                        filters={filters}
-                        onChange={setFilters}
-                        onReset={resetFilters}
-                        onSearch={scrollToResults}
-                        count={filteredRooms.length}
-                    />
-                </Hero>
+                <Hero />
 
-                <section className="section results" ref={resultsSection} aria-label="검색 결과">
-                    <div className="wrap">
-                        <div className="section-head">
-                            <div>
-                                <p className="eyebrow">검색 결과</p>
-                                <h2 className="title">조건에 맞는<strong>{filteredRooms.length}개의 방</strong></h2>
-                                <p className="lead">금액 단위: 만원 · 모두 예시 매물입니다.</p>
-                            </div>
-                            <MapIcon />
+                <Statement photos={WALL_PHOTOS}>
+                    내 하루가 시작되는 곳.<br />한동대 가까이, 나에게 맞는 방.
+                </Statement>
+
+                <section className="home-intro wrap">
+                    <Reveal as="h2" className="title">동네를 고르면<br />방이 보입니다</Reveal>
+                    <Reveal className="home-intro-text">
+                        <p className="lead">보증금, 월세, 관리비를 한눈에 비교해 보세요. 금액 단위는 만원이며 모두 예시 매물입니다.</p>
+                        <div className="home-intro-links" role="group" aria-label="동네로 바로 가기">
+                            {ZONES.map((zone) => (
+                                <button type="button" className="arrow-link" key={zone} onClick={() => showZones([zone])}>{zone}</button>
+                            ))}
+                            <button type="button" className="arrow-link" onClick={() => showZones([])}>전체 보기</button>
                         </div>
-                        <SearchResults rooms={filteredRooms} includeFee={filters.includeFee} onReset={resetFilters} />
+                    </Reveal>
+                </section>
+
+                <section className="rooms" ref={roomsSection} aria-label="검색 결과">
+                    <FilterBar filters={filters} onChange={setFilters} onReset={resetFilters} count={filteredRooms.length} />
+                    <div className="rooms-list wrap">
+                        <RoomList rooms={filteredRooms} includeFee={filters.includeFee} onReset={resetFilters} />
                     </div>
                 </section>
 
-                <Compare />
-                <ZoneMap onSelect={chooseZone} />
-
-                <section className="section">
-                    <div className="wrap">
-                        <Reveal>
-                            <p className="eyebrow">추천</p>
-                            <h2 className="title">눈여겨볼<strong>추천 자취방</strong></h2>
-                        </Reveal>
-                        <Slider label="추천 자취방">
-                            {recommendedRooms.map((room) => (
-                                <Location key={room.id} room={room} includeFee={filters.includeFee} />
-                            ))}
-                        </Slider>
-                    </div>
-                </section>
-
-                <Checkpoints />
-
-                <section className="section tint">
-                    <div className="wrap">
-                        <Reveal>
-                            <p className="eyebrow">신축</p>
-                            <h2 className="title">새로 지은<strong>깨끗한 방</strong></h2>
-                        </Reveal>
-                        <Slider label="신축 방">
-                            {newestRooms.map((room) => (
-                                <div key={room.id}>
-                                    <Location room={room} includeFee={filters.includeFee} />
-                                    <p className="built">{room.builtYear}년 준공 (예시) · {room.zone}</p>
-                                </div>
-                            ))}
-                        </Slider>
-                    </div>
-                </section>
-
-                <Reviews />
+                <RentTrend />
                 <Closing />
             </main>
             <Footer />
-            <Support />
         </div>
     );
 }

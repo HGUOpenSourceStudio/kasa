@@ -1,7 +1,8 @@
-.closing { position: relative; min-height: 90vh; display: grid; place-items: center; overflow: hidden; color: #fff; text-align: center; background-size: cover; background-position: center; }
+.closing { position: relative; min-height: 100vh; display: grid; place-items: center; overflow: hidden; color: #fff; text-align: center; background-size: cover; background-position: center; }
 .closing video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .closing-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .45); }
 .closing .closing-content { position: relative; padding: 24px; }
-.closing h2 { margin: 0 0 16px; font-size: clamp(36px, 7vw, 92px); line-height: 1.12; letter-spacing: -.03em; }
-.closing h2 span { display: block; font-weight: 300; }
-.closing h2 strong { display: block; }
+.closing h2 { margin: 0 0 40px; font-family: var(--serif); font-size: clamp(34px, 4.2vw, 60px); font-weight: 200; line-height: 1.18; letter-spacing: -.02em; word-break: keep-all; }
+/* 어두운 영상 위에서도 네모가 보이도록 밝은 반투명 바탕을 쓴다. */
+.closing .pill { background: rgb(255 255 255 / .2); color: #fff; backdrop-filter: blur(6px); }
+.closing .pill:focus-visible { outline-color: #fff; }

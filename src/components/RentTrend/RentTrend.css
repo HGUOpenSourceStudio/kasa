@@ -1,0 +1,37 @@
+/* 남색 바탕 위에 숫자 하나를 크게 두고, 선 그래프는 얇게 곁들인다. */
+.rent-trend { --on-navy: #e8e6df; --on-navy-muted: #a9a493; padding-block: var(--section); background: var(--navy); color: var(--on-navy); }
+.rent-trend :focus-visible { outline-color: var(--on-navy); }
+.rent-trend-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: clamp(32px, 6vw, 72px); }
+.rent-trend-head .eyebrow { margin: 0; color: var(--on-navy-muted); }
+.rent-trend-regions { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.rent-trend-regions button { padding: 6px 0; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--on-navy-muted); font-size: 16px; cursor: pointer; }
+.rent-trend-regions button[aria-pressed='true'] { color: var(--on-navy); border-bottom-color: var(--on-navy); }
+
+.rent-trend-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: end; }
+.rent-trend-number { margin: 0; }
+.rent-trend-number strong { display: block; font-family: var(--serif); font-size: clamp(72px, 13vw, 184px); font-weight: 200; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.rent-trend-number span { display: block; margin-top: 18px; }
+.rent-trend-number span, .rent-trend-source { color: var(--on-navy-muted); font-size: 13px; }
+.rent-trend-change { margin: 6px 0 0; word-break: keep-all; }
+.rent-trend-source { max-width: 72ch; margin: clamp(32px, 6vw, 72px) 0 0; line-height: 1.7; word-break: keep-all; }
+.rent-trend-error p { margin: 0 0 16px; }
+.rent-trend .pill.ghost { background: rgb(232 230 223 / .14); color: var(--on-navy); }
+
+.rent-trend-table { margin-top: 20px; font-size: 13px; }
+.rent-trend-table summary { cursor: pointer; color: var(--on-navy-muted); }
+.rent-trend-table table { margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rent-trend-table th, .rent-trend-table td { padding: 4px 24px 4px 0; text-align: left; border-bottom: 1px solid rgb(232 230 223 / .18); }
+.rent-trend-table th { font-weight: 400; color: var(--on-navy-muted); }
+
+.rent-trend-chart { width: 100%; max-height: 260px; overflow: visible; }
+.rent-trend-axis { stroke: rgb(232 230 223 / .28); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.rent-trend-line { fill: none; stroke: var(--on-navy); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rent-trend-dot { fill: var(--on-navy); stroke: var(--navy); stroke-width: 2; }
+.rent-trend-value { fill: var(--on-navy); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.rent-trend-month { fill: var(--on-navy-muted); font-size: 10px; }
+.rent-trend-hit { fill: transparent; cursor: default; }
+.rent-trend-hit:focus-visible { outline: 1px solid var(--on-navy); outline-offset: -2px; }
+
+@media (max-width: 760px) {
+    .rent-trend-result { grid-template-columns: 1fr; gap: 28px; }
+}
