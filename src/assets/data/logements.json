@@ -47,96 +47,6 @@
     "builtYear": 2016
   },
   {
-    "id": "b9123946",
-    "title": "양덕동 신축 투룸",
-    "cover": "/images/rooms/b9123946-exterior.jpg",
-    "pictures": [
-      "/images/rooms/b9123946-interior.jpg",
-      "/images/Room3.png",
-      "/images/Room1.png"
-    ],
-    "description": "양덕동에 있는 투룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
-    "host": {
-      "name": "예시 임대인",
-      "picture": "/images/host.svg"
-    },
-    "rating": "5",
-    "location": "포항시 북구 · 양덕동",
-    "equipments": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상",
-      "침대",
-      "전자레인지"
-    ],
-    "tags": [
-      "투룸",
-      "양덕동"
-    ],
-    "deposit": 1000,
-    "monthlyRent": 60,
-    "maintenanceFee": 8,
-    "zone": "양덕동",
-    "address": "경북 포항시 북구 양덕동",
-    "lat": 36.0842,
-    "lng": 129.3974,
-    "options": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상",
-      "침대",
-      "전자레인지"
-    ],
-    "builtYear": 2025
-  },
-  {
-    "id": "3a7f1c20",
-    "title": "장성동 버스정류장 앞 원룸",
-    "cover": "/images/rooms/3a7f1c20-exterior.jpg",
-    "pictures": [
-      "/images/rooms/3a7f1c20-interior.jpg",
-      "/images/Room1.png",
-      "/images/Room2.png"
-    ],
-    "description": "장성동에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
-    "host": {
-      "name": "예시 임대인",
-      "picture": "/images/host.svg"
-    },
-    "rating": "3",
-    "location": "포항시 북구 · 장성동",
-    "equipments": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션"
-    ],
-    "tags": [
-      "원룸",
-      "장성동"
-    ],
-    "deposit": 300,
-    "monthlyRent": 40,
-    "maintenanceFee": 5,
-    "zone": "장성동",
-    "address": "경북 포항시 북구 장성동",
-    "lat": 36.0734,
-    "lng": 129.3806,
-    "options": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션"
-    ],
-    "builtYear": 2012
-  },
-  {
     "id": "8d2e5b91",
     "title": "한동대 앞 복층 원룸",
     "cover": "/images/rooms/8d2e5b91-exterior.jpg",
@@ -221,180 +131,6 @@
     "builtYear": 2009
   },
   {
-    "id": "1e6b7d44",
-    "title": "양덕동 리모델링 원룸",
-    "cover": "/images/rooms/1e6b7d44-exterior.jpg",
-    "pictures": [
-      "/images/rooms/1e6b7d44-interior.jpg",
-      "/images/livingRoom.png",
-      "/images/Room1.png"
-    ],
-    "description": "양덕동에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
-    "host": {
-      "name": "예시 임대인",
-      "picture": "/images/host.svg"
-    },
-    "rating": "4",
-    "location": "포항시 북구 · 양덕동",
-    "equipments": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장"
-    ],
-    "tags": [
-      "원룸",
-      "양덕동"
-    ],
-    "deposit": 500,
-    "monthlyRent": 42,
-    "maintenanceFee": 5,
-    "zone": "양덕동",
-    "address": "경북 포항시 북구 양덕동",
-    "lat": 36.0818,
-    "lng": 129.3914,
-    "options": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장"
-    ],
-    "builtYear": 2023
-  },
-  {
-    "id": "a05f2c68",
-    "title": "장성동 넓은 분리형 원룸",
-    "cover": "/images/rooms/a05f2c68-exterior.jpg",
-    "pictures": [
-      "/images/rooms/a05f2c68-interior.jpg",
-      "/images/livingRoom.png",
-      "/images/Room1.png"
-    ],
-    "description": "장성동에 있는 분리형 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
-    "host": {
-      "name": "예시 임대인",
-      "picture": "/images/host.svg"
-    },
-    "rating": "4",
-    "location": "포항시 북구 · 장성동",
-    "equipments": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상"
-    ],
-    "tags": [
-      "분리형",
-      "장성동"
-    ],
-    "deposit": 500,
-    "monthlyRent": 43,
-    "maintenanceFee": 6,
-    "zone": "장성동",
-    "address": "경북 포항시 북구 장성동",
-    "lat": 36.0698,
-    "lng": 129.3854,
-    "options": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상"
-    ],
-    "builtYear": 2018
-  },
-  {
-    "id": "72c4e8fa",
-    "title": "장성동 조용한 투룸",
-    "cover": "/images/rooms/72c4e8fa-exterior.jpg",
-    "pictures": [
-      "/images/rooms/72c4e8fa-interior.jpg",
-      "/images/livingRoom.png",
-      "/images/Room1.png"
-    ],
-    "description": "장성동에 있는 투룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
-    "host": {
-      "name": "예시 임대인",
-      "picture": "/images/host.svg"
-    },
-    "rating": "4",
-    "location": "포항시 북구 · 장성동",
-    "equipments": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상",
-      "침대"
-    ],
-    "tags": [
-      "투룸",
-      "장성동"
-    ],
-    "deposit": 800,
-    "monthlyRent": 55,
-    "maintenanceFee": 7,
-    "zone": "장성동",
-    "address": "경북 포항시 북구 장성동",
-    "lat": 36.0734,
-    "lng": 129.3854,
-    "options": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상",
-      "침대"
-    ],
-    "builtYear": 2021
-  },
-  {
-    "id": "9b31d6c5",
-    "title": "양덕동 가성비 원룸",
-    "cover": "/images/rooms/9b31d6c5-exterior.jpg",
-    "pictures": [
-      "/images/rooms/9b31d6c5-interior.jpg",
-      "/images/livingRoom.png",
-      "/images/Room1.png"
-    ],
-    "description": "양덕동에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
-    "host": {
-      "name": "예시 임대인",
-      "picture": "/images/host.svg"
-    },
-    "rating": "2",
-    "location": "포항시 북구 · 양덕동",
-    "equipments": [
-      "에어컨",
-      "세탁기",
-      "냉장고"
-    ],
-    "tags": [
-      "원룸",
-      "양덕동"
-    ],
-    "deposit": 100,
-    "monthlyRent": 33,
-    "maintenanceFee": 4,
-    "zone": "양덕동",
-    "address": "경북 포항시 북구 양덕동",
-    "lat": 36.0854,
-    "lng": 129.3938,
-    "options": [
-      "에어컨",
-      "세탁기",
-      "냉장고"
-    ],
-    "builtYear": 2007
-  },
-  {
     "id": "5fa8023e",
     "title": "한동대 앞 남향 원룸",
     "cover": "/images/rooms/5fa8023e-exterior.jpg",
@@ -438,97 +174,369 @@
     "builtYear": 2015
   },
   {
-    "id": "d17c94b2",
-    "title": "양덕동 테라스 원룸",
+    "id": "d60233981",
+    "title": "부분 리모델링한 양덕 원룸, 스텐바이미 티비옵션",
+    "cover": "/images/rooms/1e6b7d44-exterior.jpg",
+    "pictures": [
+      "/images/rooms/1e6b7d44-interior.jpg",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
+    ],
+    "description": "공실이며, 즉시 입주 가능합니다. 주차장 있고 주변에 편의점 등 편의시설 가까워요. 부분 수리하여 깔끔합니다. 스탠드형 티비 옵션이라 어디서든 편하게 티비, 유튜브 시청 가능해요. (출처: 다방 매물번호 60233981, 2026-12-10 기준 · 사진은 예시 이미지)",
+    "host": {
+      "name": "다방 등록 매물",
+      "picture": "/images/host.svg"
+    },
+    "location": "포항시 북구 · 양덕동",
+    "tags": [
+      "분리형",
+      "양덕동"
+    ],
+    "deposit": 200,
+    "monthlyRent": 30,
+    "maintenanceFee": 5,
+    "zone": "양덕동",
+    "address": "경북 포항시 북구 양덕동",
+    "lat": 36.0817409,
+    "lng": 129.4058236,
+    "options": [
+      "에어컨",
+      "침대",
+      "신발장",
+      "냉장고",
+      "세탁기",
+      "싱크대",
+      "가스레인지",
+      "TV",
+      "붙박이장",
+      "화재경보기",
+      "베란다"
+    ],
+    "builtYear": 2012,
+    "floor": "3층 / 4층",
+    "areaM2": 28,
+    "direction": "북향",
+    "source": {
+      "site": "다방",
+      "listingNo": "60233981",
+      "collectedAt": "2026-12-10"
+    },
+    "approx": {
+      "near": "양덕체육공원 정류장",
+      "radiusM": 200
+    }
+  },
+  {
+    "id": "d60234205",
+    "title": "양덕동 추천하는 원룸, 월세 저렴",
+    "cover": "/images/rooms/9b31d6c5-exterior.jpg",
+    "pictures": [
+      "/images/rooms/9b31d6c5-interior.jpg",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
+    ],
+    "description": "공실이며, 즉시 입주 가능합니다. 주차장 있고 주변에 편의점 등 편의시설 가까워요. 부분 수리하여 깔끔합니다. 바닥 장판 새로 교체했고, 구조 좋고, 월세 대비 추천드리는 방입니다. (출처: 다방 매물번호 60234205, 2026-12-10 기준 · 사진은 예시 이미지)",
+    "host": {
+      "name": "다방 등록 매물",
+      "picture": "/images/host.svg"
+    },
+    "location": "포항시 북구 · 양덕동",
+    "tags": [
+      "분리형",
+      "양덕동"
+    ],
+    "deposit": 200,
+    "monthlyRent": 20,
+    "maintenanceFee": 5,
+    "zone": "양덕동",
+    "address": "경북 포항시 북구 양덕동",
+    "lat": 36.0824854,
+    "lng": 129.4085708,
+    "options": [
+      "에어컨",
+      "신발장",
+      "냉장고",
+      "세탁기",
+      "싱크대",
+      "가스레인지",
+      "TV",
+      "붙박이장",
+      "화재경보기",
+      "베란다"
+    ],
+    "builtYear": 2012,
+    "floor": "3층 / 4층",
+    "areaM2": 27,
+    "direction": "남향",
+    "source": {
+      "site": "다방",
+      "listingNo": "60234205",
+      "collectedAt": "2026-12-10"
+    },
+    "approx": {
+      "near": "양덕중학교 정류장",
+      "radiusM": 150
+    }
+  },
+  {
+    "id": "d59733977",
+    "title": "에어컨2대ㅡ포항대ㅡ양덕중인근 ㅡ대형투룸",
+    "cover": "/images/rooms/b9123946-exterior.jpg",
+    "pictures": [
+      "/images/rooms/b9123946-interior.jpg",
+      "/images/Room3.png",
+      "/images/Room1.png"
+    ],
+    "description": "포항대학 부근. 신항만 차량 10분. 마트, 버스정류장 등 생활권 편리. 단기 임대 6개월 이상 협의 가능. (출처: 다방 매물번호 59733977, 2026-12-10 기준 · 사진은 예시 이미지)",
+    "host": {
+      "name": "다방 등록 매물",
+      "picture": "/images/host.svg"
+    },
+    "location": "포항시 북구 · 양덕동",
+    "tags": [
+      "투룸",
+      "양덕동"
+    ],
+    "deposit": 500,
+    "monthlyRent": 41,
+    "maintenanceFee": 9,
+    "zone": "양덕동",
+    "address": "경북 포항시 북구 양덕동",
+    "lat": 36.0821132,
+    "lng": 129.4071972,
+    "options": [
+      "에어컨",
+      "옷장",
+      "신발장",
+      "냉장고",
+      "세탁기",
+      "싱크대",
+      "가스레인지",
+      "전자레인지",
+      "TV",
+      "베란다"
+    ],
+    "builtYear": 2015,
+    "floor": "4층 / 4층",
+    "areaM2": 65,
+    "direction": "북향",
+    "shortTerm": "6개월 이상 협의",
+    "source": {
+      "site": "다방",
+      "listingNo": "59733977",
+      "collectedAt": "2026-12-10"
+    },
+    "approx": {
+      "near": "양덕중학교·양덕체육공원 정류장",
+      "radiusM": 200
+    }
+  },
+  {
+    "id": "d59753720",
+    "title": "한동대노선 풀옵션 정투룸",
     "cover": "/images/rooms/d17c94b2-exterior.jpg",
     "pictures": [
       "/images/rooms/d17c94b2-interior.jpg",
       "/images/Balcony.png",
       "/images/Room1.png"
     ],
-    "description": "양덕동에 있는 원룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
+    "description": "방 2개 거실 있는 투룸이에요. 양덕 하나로마트 한동대 노선에 위치함. 풀옵션이구요 가격 좋아요. 학생 2명 살기에 좋음. 즉시 입주 가능함. (출처: 다방 매물번호 59753720, 2026-12-10 기준 · 사진은 예시 이미지)",
     "host": {
-      "name": "예시 임대인",
+      "name": "다방 등록 매물",
       "picture": "/images/host.svg"
     },
-    "rating": "5",
     "location": "포항시 북구 · 양덕동",
-    "equipments": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상"
-    ],
     "tags": [
-      "원룸",
+      "투룸",
       "양덕동"
     ],
-    "deposit": 1000,
-    "monthlyRent": 48,
-    "maintenanceFee": 6,
+    "deposit": 300,
+    "monthlyRent": 36,
+    "maintenanceFee": 9,
     "zone": "양덕동",
     "address": "경북 포항시 북구 양덕동",
-    "lat": 36.0806,
-    "lng": 129.3962,
+    "lat": 36.0772069,
+    "lng": 129.4019223,
     "options": [
       "에어컨",
-      "세탁기",
+      "침대",
+      "책상",
+      "신발장",
       "냉장고",
-      "인덕션",
-      "옷장",
-      "책상"
+      "세탁기",
+      "싱크대",
+      "가스레인지",
+      "전자레인지",
+      "TV",
+      "베란다"
     ],
-    "builtYear": 2024
+    "builtYear": 2011,
+    "floor": "2층 / 4층",
+    "areaM2": 52.89,
+    "direction": "북향",
+    "source": {
+      "site": "다방",
+      "listingNo": "59753720",
+      "collectedAt": "2026-12-10"
+    },
+    "approx": {
+      "near": "양덕차고지 정류장",
+      "radiusM": 250
+    }
   },
   {
-    "id": "6e2a0f7d",
-    "title": "장성동 주차 가능 투룸",
-    "cover": "/images/rooms/6e2a0f7d-exterior.jpg",
+    "id": "d60252346",
+    "title": "장성고 인근ㅡ옵션추가가능ㅡ 깔끔한 정투룸",
+    "cover": "/images/rooms/72c4e8fa-exterior.jpg",
     "pictures": [
-      "/images/rooms/6e2a0f7d-interior.jpg",
+      "/images/rooms/72c4e8fa-interior.jpg",
       "/images/livingRoom.png",
       "/images/Room1.png"
     ],
-    "description": "장성동에 있는 투룸 매물입니다. 과제용으로 만든 예시 데이터이며 실제 매물이 아닙니다.",
+    "description": "장성고 인근 위치. 교통 및 생활권 편리. (출처: 다방 매물번호 60252346, 2026-12-10 기준 · 사진은 예시 이미지)",
     "host": {
-      "name": "예시 임대인",
+      "name": "다방 등록 매물",
       "picture": "/images/host.svg"
     },
-    "rating": "4",
     "location": "포항시 북구 · 장성동",
-    "equipments": [
-      "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상",
-      "침대",
-      "전자레인지"
-    ],
     "tags": [
       "투룸",
       "장성동"
     ],
-    "deposit": 700,
-    "monthlyRent": 52,
-    "maintenanceFee": 8,
+    "deposit": 500,
+    "monthlyRent": 31,
+    "maintenanceFee": 9,
     "zone": "장성동",
     "address": "경북 포항시 북구 장성동",
-    "lat": 36.0686,
-    "lng": 129.3818,
+    "lat": 36.0862656,
+    "lng": 129.386226,
     "options": [
       "에어컨",
-      "세탁기",
-      "냉장고",
-      "인덕션",
-      "옷장",
-      "책상",
-      "침대",
-      "전자레인지"
+      "신발장",
+      "싱크대",
+      "가스레인지",
+      "베란다"
     ],
-    "builtYear": 2020
+    "builtYear": 2012,
+    "floor": "2층 / 4층",
+    "areaM2": 59.5,
+    "direction": "북향",
+    "source": {
+      "site": "다방",
+      "listingNo": "60252346",
+      "collectedAt": "2026-12-10"
+    },
+    "approx": {
+      "near": "장성고 (위치 비공개, 매물 제목 기준)",
+      "radiusM": 400
+    }
+  },
+  {
+    "id": "d59930284",
+    "title": "장성동 장흥초 인근 미니투룸",
+    "cover": "/images/rooms/3a7f1c20-exterior.jpg",
+    "pictures": [
+      "/images/rooms/3a7f1c20-interior.jpg",
+      "/images/Room1.png",
+      "/images/Room2.png"
+    ],
+    "description": "준신축 급으로 방이 깨끗합니다. 화장실에 창문 있어서 환기가 잘되고, 옷장이 있어서 수납이 편리합니다. 단기 임대 3개월 이상 협의 가능. (출처: 다방 매물번호 59930284, 2026-12-10 기준 · 사진은 예시 이미지)",
+    "host": {
+      "name": "다방 등록 매물",
+      "picture": "/images/host.svg"
+    },
+    "location": "포항시 북구 · 장성동",
+    "tags": [
+      "원룸",
+      "장성동"
+    ],
+    "deposit": 300,
+    "monthlyRent": 31,
+    "maintenanceFee": 9,
+    "zone": "장성동",
+    "address": "경북 포항시 북구 장성동",
+    "lat": 36.0819148,
+    "lng": 129.3930208,
+    "options": [
+      "에어컨",
+      "침대",
+      "책상",
+      "옷장",
+      "신발장",
+      "냉장고",
+      "세탁기",
+      "싱크대",
+      "가스레인지",
+      "전자레인지",
+      "TV",
+      "화재경보기",
+      "베란다"
+    ],
+    "builtYear": 2017,
+    "floor": "4층 / 4층",
+    "areaM2": 39.6,
+    "direction": "북향",
+    "shortTerm": "3개월 이상 협의",
+    "source": {
+      "site": "다방",
+      "listingNo": "59930284",
+      "collectedAt": "2026-12-10"
+    },
+    "approx": {
+      "near": "상지프라자 정류장",
+      "radiusM": 200
+    }
+  },
+  {
+    "id": "d60230156",
+    "title": "장성동 미니투룸",
+    "cover": "/images/rooms/a05f2c68-exterior.jpg",
+    "pictures": [
+      "/images/rooms/a05f2c68-interior.jpg",
+      "/images/livingRoom.png",
+      "/images/Room1.png"
+    ],
+    "description": "편의점, 버스정류장 도보 2~3분 이내. 각종 편의시설 가까이 있어요. 귀갓길 안전한 위치. 건물 안 막혀 있어 햇빛 잘 들어옵니다. (출처: 다방 매물번호 60230156, 2026-12-10 기준 · 사진은 예시 이미지)",
+    "host": {
+      "name": "다방 등록 매물",
+      "picture": "/images/host.svg"
+    },
+    "location": "포항시 북구 · 장성동",
+    "tags": [
+      "분리형",
+      "장성동"
+    ],
+    "deposit": 300,
+    "monthlyRent": 35,
+    "maintenanceFee": 5,
+    "zone": "장성동",
+    "address": "경북 포항시 북구 장성동",
+    "lat": 36.081519,
+    "lng": 129.384749,
+    "options": [
+      "에어컨",
+      "옷장",
+      "신발장",
+      "냉장고",
+      "세탁기",
+      "싱크대",
+      "가스레인지",
+      "TV",
+      "붙박이장",
+      "베란다"
+    ],
+    "builtYear": 2015,
+    "floor": "4층 / 4층",
+    "areaM2": 39.66,
+    "direction": "동향",
+    "source": {
+      "site": "다방",
+      "listingNo": "60230156",
+      "collectedAt": "2026-12-10"
+    },
+    "approx": {
+      "near": "장원초등학교 정류장",
+      "radiusM": 200
+    }
   }
 ]

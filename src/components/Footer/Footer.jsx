@@ -33,7 +33,7 @@ function Footer() {
                     <a className={LINK} href={ISSUES_URL} target="_blank" rel="noreferrer">문의하기</a>
                 </div>
             </div>
-            <p className="wrap mt-24 break-keep text-[13px]">© 2026 구해줘 홈즈 · Based on Kasa (MIT) · 매물·후기는 예시이며 배경 영상과 사진은 AI 생성 이미지입니다.</p>
+            <p className="wrap mt-24 break-keep text-[13px]">© 2026 구해줘 홈즈 · Based on Kasa (MIT) · 매물 일부는 다방 등록 매물(2026년 12월 10일 기준), 나머지는 예시이며 배경 영상과 사진은 AI 생성 이미지입니다.</p>
         </footer>
     );
 }

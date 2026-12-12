@@ -10,6 +10,7 @@ jest.mock('react-leaflet', () => ({
     MapContainer: ({ children }) => <div data-testid="map">{children}</div>,
     TileLayer: () => null,
     Marker: ({ children, title }) => <div data-testid="room-marker" title={title}>{children}</div>,
+    Circle: ({ children }) => <div data-testid="room-area">{children}</div>,
     Popup: ({ children }) => <div>{children}</div>,
     CircleMarker: ({ children }) => <span data-testid="cctv-dot">{children}</span>,
     Tooltip: ({ children }) => <span>{children}</span>,
@@ -37,7 +38,10 @@ beforeEach(() => {
 
 test('처음에는 CCTV를 부르지 않고 조건에 맞는 방만 표시한다', () => {
     renderMap('/map?zone=양덕동');
-    expect(screen.getAllByTestId('room-marker')).toHaveLength(4);
+    // 양덕동은 모두 다방 매물이라 핀 대신 대략적인 위치 원으로 표시한다.
+    expect(screen.queryByTestId('room-marker')).not.toBeInTheDocument();
+    expect(screen.getAllByTestId('room-area')).toHaveLength(4);
+    expect(screen.getAllByText(/대략적인 위치: 양덕/)).toHaveLength(4);
     expect(screen.queryByTestId('cctv-dot')).not.toBeInTheDocument();
     expect(cctvSwitch()).not.toBeChecked();
     expect(axios.get).not.toHaveBeenCalled();
@@ -56,8 +60,9 @@ test('켜면 불러오는 동안 안내하고, 받으면 CCTV 위치와 개수, 
     const dots = screen.getAllByTestId('cctv-dot');
     expect(dots).toHaveLength(2);
     expect(within(dots[1]).getByText('어린이보호 CCTV · 카메라 3대')).toBeInTheDocument();
-    // 방 마커는 그대로 있다.
-    expect(screen.getAllByTestId('room-marker')).toHaveLength(12);
+    // 방 표시는 그대로 있다. 예시 매물 4개는 핀, 다방 매물 7개는 원이다.
+    expect(screen.getAllByTestId('room-marker')).toHaveLength(4);
+    expect(screen.getAllByTestId('room-area')).toHaveLength(7);
 });
 
 test('불러오지 못하면 안내하고, 다시 시도하면 표시한다', async () => {
