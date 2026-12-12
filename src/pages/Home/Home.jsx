@@ -62,7 +62,7 @@ function Home() {
                 <section className="home-intro wrap">
                     <Reveal as="h2" className="title">동네를 고르면<br />방이 보입니다</Reveal>
                     <Reveal className="home-intro-text">
-                        <p className="lead">보증금, 월세, 관리비를 한눈에 비교해 보세요. 금액 단위는 만원이며 모두 예시 매물입니다.</p>
+                        <p className="lead">보증금, 월세, 관리비를 한눈에 비교해 보세요. 금액 단위는 만원입니다. 양덕동·장성동 7개는 다방 등록 매물(2026년 12월 10일 기준)이고, 한동대 앞 4개는 예시 매물입니다.</p>
                         <div className="home-intro-links" role="group" aria-label="동네로 바로 가기">
                             {ZONES.map((zone) => (
                                 <button type="button" className="arrow-link" key={zone} onClick={() => showZones([zone])}>{zone}</button>
