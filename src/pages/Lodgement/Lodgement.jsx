@@ -89,10 +89,12 @@ function Lodgement() {
                             <div><dt>준공</dt><dd>{room.builtYear}년</dd></div>
                             <div><dt>주소</dt><dd>{room.address}</dd></div>
                             <div><dt>임대인</dt><dd>{room.host.name}</dd></div>
-                            <div>
-                                <dt>평점</dt>
-                                <dd aria-label={`${MAX_RATING}점 중 ${room.rating}점`}><Rating rating={room.rating} /></dd>
-                            </div>
+                            {room.rating && (
+                                <div>
+                                    <dt>평점</dt>
+                                    <dd aria-label={`${MAX_RATING}점 중 ${room.rating}점`}><Rating rating={room.rating} /></dd>
+                                </div>
+                            )}
                         </dl>
                         {dealStatus === 'ready' && (
                             <p className="-mt-6 mb-10 max-w-[30em] break-keep text-[13px] text-muted">

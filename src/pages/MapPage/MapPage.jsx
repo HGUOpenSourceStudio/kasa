@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapContainer, TileLayer, Marker, Popup, CircleMarker, Tooltip } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, Circle, CircleMarker, Tooltip } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
@@ -29,6 +29,27 @@ const markerPin = L.icon({
 // CCTV는 방 마커를 가리지 않도록 작은 점으로 그린다.
 const CCTV_DOT = { radius: 5, color: '#ffffff', weight: 1.5, fillColor: '#c2410c', fillOpacity: 0.85 };
 
+// 정확한 위치를 모르는 실제 매물은 핀 대신 대략적인 범위를 원으로 그린다.
+const APPROX_AREA = { color: '#2563eb', weight: 2, fillColor: '#2563eb', fillOpacity: 0.15 };
+
+function RoomPopup({ room, includeFee }) {
+    return (
+        <Popup>
+            <strong>{room.title}</strong>
+            <br />
+            {formatPrice(room, includeFee)}
+            {room.approx && (
+                <>
+                    <br />
+                    대략적인 위치: {room.approx.near} 근처 약 {room.approx.radiusM}m
+                </>
+            )}
+            <br />
+            <Link to={`/lodgement/${room.id}`}>상세 보기 →</Link>
+        </Popup>
+    );
+}
+
 // CCTV 레이어를 켰을 때 지도 위에 보여 줄 안내
 function CctvStatus({ cctv }) {
     if (cctv.status === 'loading') return <p role="status" className="m-0 text-[14px] text-muted">CCTV 위치를 불러오는 중…</p>;
@@ -51,7 +72,13 @@ function CctvStatus({ cctv }) {
 
 function MapPage() {
     const { filters, setFilters, filteredRooms, query } = useRoomFilter();
-    const positions = filteredRooms.map((room) => [room.lat, room.lng]);
+    // 원으로 그리는 방은 원 전체가 보이도록 반지름만큼 넓힌 두 점을 넣는다(위도 1도 ≈ 111km).
+    const positions = filteredRooms.flatMap((room) => {
+        if (!room.approx) return [[room.lat, room.lng]];
+        const dLat = room.approx.radiusM / 111000;
+        const dLng = dLat / Math.cos((room.lat * Math.PI) / 180);
+        return [[room.lat - dLat, room.lng - dLng], [room.lat + dLat, room.lng + dLng]];
+    });
     // 방이 있으면 모두 보이게 맞추고, 없으면 기본 위치를 보여준다.
     const mapView = positions.length > 0 ? { bounds: positions } : DEFAULT_VIEW;
     const [showCctv, setShowCctv] = useState(false);
@@ -68,7 +95,7 @@ function MapPage() {
                     <Link className="font-medium text-ink" to={{ pathname: '/', search: query }}>목록으로</Link>
                 </div>
                 <div className="my-3.5 flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <p className="m-0 text-[14px] text-muted">{filteredRooms.length}개의 방 · 위치는 예시 좌표입니다</p>
+                    <p className="m-0 text-[14px] text-muted">{filteredRooms.length}개의 방 · 핀은 예시 좌표, 파란 원은 다방 매물의 대략적인 위치입니다</p>
                     <label className="inline-flex cursor-pointer items-center gap-1.5 text-[14px]">
                         <input className="accent-ink" type="checkbox" checked={showCctv} onChange={(event) => setShowCctv(event.target.checked)} />
                         CCTV 위치 보기
@@ -86,17 +113,15 @@ function MapPage() {
                             <Tooltip>{item.purpose} CCTV · 카메라 {item.cameras}대</Tooltip>
                         </CircleMarker>
                     ))}
-                    {filteredRooms.map((room) => (
+                    {filteredRooms.map((room) => (room.approx ? (
+                        <Circle key={room.id} center={[room.lat, room.lng]} radius={room.approx.radiusM} pathOptions={APPROX_AREA}>
+                            <RoomPopup room={room} includeFee={filters.includeFee} />
+                        </Circle>
+                    ) : (
                         <Marker key={room.id} position={[room.lat, room.lng]} icon={markerPin} title={room.title}>
-                            <Popup>
-                                <strong>{room.title}</strong>
-                                <br />
-                                {formatPrice(room, filters.includeFee)}
-                                <br />
-                                <Link to={`/lodgement/${room.id}`}>상세 보기 →</Link>
-                            </Popup>
+                            <RoomPopup room={room} includeFee={filters.includeFee} />
                         </Marker>
-                    ))}
+                    )))}
                 </MapContainer>
             </main>
             <Footer />

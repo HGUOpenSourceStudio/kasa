@@ -32,6 +32,19 @@ test('방 이름, 금액, 주소를 보여 준다', () => {
     expect(screen.getByText(room.description)).toBeInTheDocument();
 });
 
+test('다방 매물은 평점을 숨기고 설명에 출처를 보여 준다', () => {
+    const dabang = rooms.find((candidate) => candidate.source?.site === '다방');
+    renderAt(`/lodgement/${dabang.id}`);
+    expect(screen.getByText('다방 등록 매물')).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`다방 매물번호 ${dabang.source.listingNo}`))).toBeInTheDocument();
+    expect(screen.queryByText('평점')).not.toBeInTheDocument();
+});
+
+test('예시 매물은 평점을 보여 준다', () => {
+    renderAt(`/lodgement/${room.id}`);
+    expect(screen.getByText('평점')).toBeInTheDocument();
+});
+
 test('옵션을 모두 보여 준다', () => {
     renderAt(`/lodgement/${room.id}`);
     const list = within(screen.getByRole('list', { name: '옵션' }));
